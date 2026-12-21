@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>드바림 성경</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/gentium-book-plus/400.css">
+<link rel="stylesheet" href="fonts/noto-serif-hebrew/400.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="touch.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="주 메뉴">
+    <img class="mark" src="icon.png" alt="드바림 성경" width="44" height="44">
+    <button data-view="read"><svg viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>성경</button>
+    <button data-view="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>검색</button>
+    <button data-view="dict"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9.5 12 12 6.5 14.5 12M10.4 10.2h3.2"/></svg>사전</button>
+    <button data-view="marks"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>북마크</button>
+    <button data-view="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4m-6 8 2 2 4-4"/></svg>읽기표</button>
+    <button data-view="notes"><svg viewBox="0 0 24 24"><path d="M5 19V5h10l4 4v10z"/><path d="M9 13h6M9 16h4"/></svg>연구기록</button>
+    <button data-view="present"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5V20M8.5 20h7M7.5 9h9M7.5 12h5.5"/></svg>프레젠테이션</button>
+    <button data-more aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg>더보기</button>
+    <span class="grow"></span>
+    <button data-settings title="설정 (Ctrl+,)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>설정</button>
+  </nav>
+  <div class="main">
+    <header class="bar" id="bar"></header>
+    <div id="bmwrap"><button id="bmtab" hidden title="북마크 목록" aria-label="북마크 목록" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></button><button id="vjtab" hidden title="절 이동 단추 보이기" aria-label="절 이동 단추" aria-pressed="false">절</button></div>
+    <div class="scroll" id="scroll"><div id="view"></div></div>
+  </div>
+  <aside class="side" id="side"></aside>
+  <div class="shandle" id="shandle"><button class="shgrab" data-sheetgrab aria-label="풀이 판 크기 바꾸기"><i></i><span id="shlabel">낱말 풀이 · 주석 · 관주</span></button><button class="icon" data-sheetsize aria-label="풀이 판 크게"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button class="icon" data-sheetclose aria-label="풀이 판 닫기"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
+  <div class="grip" id="grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="낱말 풀이와 주석 칸 너비 조절" title="끌어서 칸 너비 조절 · 두 번 누르면 처음 크기"></div>
+</div>
+<div class="overlay" id="overlay" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

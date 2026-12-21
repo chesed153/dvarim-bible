@@ -1,0 +1,8 @@
+/* KoPubWorld 바탕 (한국출판인회의): 성경 본문 한글과 영문 */
+@font-face{font-family:'KoPubWorldBatang';font-weight:300;font-display:swap;src:url(kopub/KoPubWorld-Batang-Light.woff2) format('woff2')}
+@font-face{font-family:'KoPubWorldBatang';font-weight:500;font-display:swap;src:url(kopub/KoPubWorld-Batang-Medium.woff2) format('woff2')}
+@font-face{font-family:'KoPubWorldBatang';font-weight:700;font-display:swap;src:url(kopub/KoPubWorld-Batang-Bold.woff2) format('woff2')}
+/* Wanted Sans (원티드랩, SIL OFL 1.1): 메뉴와 설정 */
+@font-face{font-family:'Wanted Sans Variable';font-weight:400 1000;font-style:normal;font-display:swap;src:url(wanted-sans/WantedSansVariable.woff2) format('woff2-variations')}
+/* Pretendard (길형진, SIL OFL 1.1): 프레젠테이션 고딕의 키릴(몽골어)·헬라 글자 */
+@font-face{font-family:'Pretendard Variable';font-weight:45 920;font-style:normal;font-display:swap;src:url(pretendard/PretendardVariable.woff2) format('woff2-variations')}

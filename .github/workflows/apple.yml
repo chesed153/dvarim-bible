@@ -1,0 +1,76 @@
+# 맥용 드바림 성경을 깃허브의 맥(Apple Silicon)에서 만든다. 윈도우 PC에서는 맥 앱을 만들 수 없어서 쓴다.
+# 돌리기: 저장소의 Actions > apple > Run workflow.
+#  - 언제나: 자료 없는 앱 꾸러미(dvarim-macos.app.tar.gz, 온라인 업데이트용)를 만들어 Artifacts에 올린다.
+#    받은 파일은 tools\dvrelease 의 make --macos 에 넣어 latest.json을 만든다.
+#  - full을 켜면: 이 저장소의 data 배포판(Releases의 data 꼬리표)에 올려 둔 dvarim.db·grand.db를 받아
+#    처음 설치용 dmg(자료 포함)도 만들어 같은 배포판에 올린다.
+# 서명: Apple 개발자 계정의 Developer ID로 서명하고 Apple 공증(notarization)까지 받는다. 그래야 받은 맥에서
+#       경고나 우회 없이 그냥 열린다. 저장소 Settings > Secrets and variables > Actions 에 아래 여섯 가지를 넣어 둔다.
+#         APPLE_CERTIFICATE           Developer ID Application 인증서(.p12)를 base64로 바꾼 글
+#         APPLE_CERTIFICATE_PASSWORD  그 .p12의 암호
+#         APPLE_SIGNING_IDENTITY      "Developer ID Application: 이름 (팀ID)"
+#         APPLE_ID / APPLE_PASSWORD   Apple 계정과 앱 암호(appleid.apple.com에서 만든 것)
+#         APPLE_TEAM_ID               팀 ID
+#       하나라도 없으면 서명되지 않은 앱이 나오므로 여기서 멈춘다(배포하지 않는다).
+name: apple
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 처음 설치용 dmg(자료 포함)도 만든다
+        type: boolean
+        default: false
+permissions:
+  contents: write
+env:
+  APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+  APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+  APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+  APPLE_ID: ${{ secrets.APPLE_ID }}
+  APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+  APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin,aarch64-apple-ios
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: app
+      - name: 시험(맥에서)
+        working-directory: app/src-tauri
+        run: cargo test --lib
+        continue-on-error: true   # 윈도우에서만 돌려 본 시험이라, 맥에서 처음 돌릴 때는 결과만 본다
+      - name: 아이폰용으로 컴파일되는지 확인
+        working-directory: app/src-tauri
+        run: cargo check --lib --target aarch64-apple-ios
+      - name: 서명에 쓸 것이 다 있는지
+        run: |
+          for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            [ -n "${!v}" ] || { echo "::error::$v 가 저장소 Secrets에 없습니다"; exit 1; }
+          done
+      - name: 업데이트용 앱(자료 없음, 인텔·애플 실리콘 겸용)
+        working-directory: app
+        run: |
+          npx tauri build --target universal-apple-darwin --bundles app --config '{"bundle":{"resources":[]}}'
+          cd src-tauri/target/universal-apple-darwin/release/bundle/macos
+          spctl --assess --type execute -vv *.app   # 공증까지 되어 맥이 받아들이는지
+          tar -czf "$GITHUB_WORKSPACE/dvarim-macos.app.tar.gz" *.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dvarim-macos-update
+          path: dvarim-macos.app.tar.gz
+      - name: 처음 설치용 dmg(자료 포함)
+        if: inputs.full
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data --pattern '*.db' --dir data
+          cd app
+          npx tauri build --target universal-apple-darwin --bundles dmg
+          gh release upload data src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg --clobber

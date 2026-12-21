@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 상태 줄과 아래 제스처 줄 뒤에 비치는 바탕을 앱 화면 바탕과 맞춘다. -->
+    <style name="Theme.dvarim" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/dvarim_window</item>
+    </style>
+</resources>

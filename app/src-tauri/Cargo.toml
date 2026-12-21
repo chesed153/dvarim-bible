@@ -1,0 +1,62 @@
+[package]
+name = "dvarim"
+version = "0.1.0"
+edition = "2021"
+
+# 모바일(Tauri 2) 규칙: 앱 본체는 라이브러리(lib.rs의 run)이고, 데스크톱 main.rs는 그것만 부른다.
+[lib]
+name = "dvarim_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# limits·hooks: 화면 쪽 SQL이 새 파일을 ATTACH 하지 못하게 막는 데 쓴다
+rusqlite = { version = "0.32", features = ["bundled", "limits", "hooks"] }
+# 온라인 업데이트: 안내문의 서명 확인(update_core.rs)
+ed25519-dalek = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_DataExchange",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Threading",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+# 온라인 업데이트(update.rs): 안내문과 새 실행 파일을 받아 온다. 보안 연결은 윈도우·맥에 든 것을 쓴다(native-tls)
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+ureq = { version = "2.12", default-features = false, features = ["native-tls"] }
+native-tls = "0.2"
+sha2 = { version = "0.11", default-features = false }
+
+# 안드로이드: APK 안의 압축 자료를 풀어 내고(zip·zstd·sha2·libc), 백업은 저장 위치 고르는 창으로 받는다(dialog·fs)
+[target.'cfg(target_os = "android")'.dependencies]
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+zstd = { version = "0.14", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+libc = "0.2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+# 풀기 로직(unpack.rs)은 운영체제에 묶이지 않아 윈도우에서 cargo test로 시험한다(deflate는 "무압축이 아닌 APK" 시험용)
+[dev-dependencies]
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+zstd = { version = "0.14", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+# 안드로이드 전용 백업 코드(lib.rs의 mobile_backup)를 윈도우 시험 빌드에서 타입 검사만 하려고 넣는다
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+[profile.release]
+opt-level = "s"
+strip = true

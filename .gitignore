@@ -1,0 +1,16 @@
+/data/
+/work/
+*.exe
+*.apk
+*.zip
+node_modules/
+target/
+build.log
+app/src-tauri/gen/android/app/build/
+app/src-tauri/gen/android/build/
+app/src-tauri/gen/android/.gradle/
+app/src-tauri/gen/schemas/
+*.jks
+*.key
+keystore.properties
+local.properties

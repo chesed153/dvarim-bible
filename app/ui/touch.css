@@ -1,0 +1,322 @@
+/* 드바림 성경 — 휴대폰·탭(손가락) 화면.
+   마우스 PC에는 아무것도 걸리지 않는다. app.js 의 layout()·TOUCH 가 html 에 다는 표시로만 켠다:
+     html[data-touch]      터치 기기(pointer: coarse + maxTouchPoints)
+     html[data-lay=phone]  휴대폰 배치(폭 768 미만, 또는 짧은 변 600 미만 터치 기기)
+     html[data-lay=tabp]   탭 세로 배치(폭 1100 이하 터치 기기)
+     html[data-sheet]      아래 풀이 판 크기(0 손잡이만, 1 절반, 2 크게)   html[data-kb] 화면 자판이 올라옴 */
+
+/* ---------- 0. 손가락용으로 새로 넣은 것: PC에서는 숨김 ---------- */
+.rail [data-more],.vbtn,.shandle,.pkx,.grid button small{display:none}
+.pkfoot{margin-top:16px}
+
+/* 시작 준비 화면(prep): 모든 기기 */
+.app.boot{grid-template-columns:minmax(0,1fr)!important}
+.app.boot>.main{grid-area:1/1}
+.app.boot :is(.rail,.side,.bar,.grip,.shandle){display:none!important}
+.sheet.prep{max-width:520px;margin:12vh auto 0;text-align:center}
+.prep .mark{width:56px;height:56px;margin:0 auto 18px;border-radius:14px}
+.prep .prog{height:10px;margin:24px 0 10px}
+.prep .prog i{width:0;transition:width .35s ease}
+.pnum{margin:0;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.prep .btn{margin-top:20px}
+
+/* ---------- 1. 터치 공통(휴대폰 + 탭) ---------- */
+html:is([data-touch],[data-lay]) .app.fold{margin:0;border:0;border-radius:0}   /* 분할 보기 표시(.app.fold)가 접는 묶음(.fold)의 바깥 여백·테두리를 물려받아 화면이 18px 밀려 내려가던 것(PC판에도 있음) */
+html[data-touch]{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* 아이폰을 눕혀도 글자를 제멋대로 키우지 않게 */
+html[data-touch] body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}   /* 두 번 누름 확대 막기, 핀치는 그대로 */
+html[data-touch] :is(.scroll,.side,.pb,.dialog,.overlay,.vlist,.pklist){overscroll-behavior:contain}
+html[data-touch] :is(button,.rail,.bar,.tabs,.ph,.shandle,.chobar,.cells){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html[data-touch] :is(.app,.main,.side,.grip){height:100vh;height:100dvh}
+/* 누른 느낌(hover 대신) */
+html[data-touch] :is(.icon,.chip,.btn,.rail button,.grid button,.rows button,.item,.acts button,.xchip,.xn,.seg button,.keys button,.cells button,.where,.vbtn,.card,.tabs button,.chobar button,.del,.mlist button,.fsz button,.step button,.shb,.tsw,.num,.shgrab):active{opacity:.6}
+/* 안전 영역(카메라 구멍·아래 제스처 줄) */
+html[data-touch] .bar{padding-top:max(12px,env(safe-area-inset-top));padding-right:max(28px,env(safe-area-inset-right))}
+html[data-touch] .rail{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom));padding-left:env(safe-area-inset-left)}
+html[data-touch] .side .tabs{padding-top:max(14px,env(safe-area-inset-top))}
+html[data-touch] #toast{bottom:calc(34px + env(safe-area-inset-bottom))}
+/* 누르는 것은 44px 이상 */
+html[data-touch] :is(.icon,.icon.sm){width:44px;height:44px}
+html[data-touch] .icon.sm svg{width:18px;height:18px}
+html[data-touch] .where{min-height:44px}
+html[data-touch] .go{min-height:44px;font-size:16px}
+html[data-touch] .seg button{min-height:40px}
+html[data-touch] .chip{min-height:44px;padding:10px 15px;font-size:14px}
+html[data-touch] .btn{min-height:44px;padding:11px 18px}
+html[data-touch] .fsz button{min-height:42px;padding:9px 14px}
+html[data-touch] .verse{grid-template-columns:40px minmax(0,1fr)}
+html[data-touch] .num{width:40px;height:44px}
+html[data-touch] .acts{flex-wrap:wrap;gap:6px}
+html[data-touch] .acts button{min-height:44px;padding:10px 14px;font-size:14px;border-radius:10px}
+html[data-touch] .xr{gap:8px}
+html[data-touch] .xchip{min-height:44px;padding:10px 14px;font-size:14px}
+html[data-touch] .xn{position:relative;padding:2px 9px;font-size:12px}
+html[data-touch] .xn::after{content:"";position:absolute;inset:-12px -6px}   /* 글줄 안의 작은 단추: 누르는 자리만 넓힌다 */
+html[data-touch] .badges{margin-left:8px}
+html[data-touch] .tabs button{min-height:48px;padding:12px 14px;font-size:15px}
+html[data-touch] .rows button{min-height:48px;padding:11px 12px}
+html[data-touch] .item{min-height:52px}
+html[data-touch] .del{min-height:44px;padding:10px 14px;font-size:13.5px}
+html[data-touch] .note .ref{min-height:44px;padding:8px 0}
+html[data-touch] .keys button{width:48px;height:48px;font-size:17px}
+html[data-touch] .grid button{min-height:48px;font-size:15px}
+html[data-touch] .grid.nums{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+html[data-touch] .vlist label{min-height:50px;padding:8px 10px;font-size:15px}
+html[data-touch] .vlist input{flex:none;width:22px;height:22px}
+html[data-touch] .chobar button{min-width:44px;height:44px}
+html[data-touch] .fold summary{min-height:48px}
+html[data-touch] .step button{width:48px!important;height:48px!important}
+html[data-touch] .cells{gap:5px}
+html[data-touch] .cells button{width:44px;height:44px;font-size:13px;border-radius:9px}
+html[data-touch] .pbook .ball{display:inline-flex;align-items:center;min-height:40px;font-size:13px}
+html[data-touch] .tsw{width:44px;height:44px}
+html[data-touch] .tsws{grid-template-columns:repeat(4,60px)}
+html[data-touch] .tpop .tsw{width:60px}
+html[data-touch] .treset{min-height:44px}
+html[data-touch] .shb{min-height:40px;font-size:15px}
+html[data-touch] .ph{min-height:56px}
+html[data-touch] .langsw{flex-wrap:wrap;gap:8px}
+html[data-touch] .card{padding:14px 12px 12px}
+html[data-touch] .grip{width:28px;margin-left:-14px}
+html[data-touch] .grip::after,html[data-touch] .sdiv::after{left:12.5px}
+html[data-touch] .sdiv{width:28px}
+html[data-touch] .gwrap{overflow:auto;touch-action:pan-x pan-y}   /* 두 손가락 확대는 app.js 가 맡는다 */
+html[data-touch] :is(input,select,textarea){font-size:16px}
+html[data-touch] .field select{min-height:48px}
+html[data-touch] .dialog{max-height:min(84vh,calc(100dvh - 7vh - var(--kb,0px) - 16px))}
+/* 관주 풍선: 손가락으로 띄운 것은 누를 수 있다 */
+html[data-touch] .xpop.tap{pointer-events:auto;max-width:min(440px,calc(100vw - 24px))}
+.xpop .xgo{display:block;width:100%;margin-top:10px}
+
+/* ---------- 2. 휴대폰·탭 세로 공통: 보기 단추, 아래에서 올라오는 판 ---------- */
+html[data-lay] .vbtn{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--bg);color:var(--ink2);font-size:14.5px;font-weight:600}
+.vbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+html[data-lay] .grip,html[data-lay] [data-gwide]{display:none}
+/* 풀이 판(#side) */
+html:is([data-lay=phone],[data-lay=tabp]) .app>.side{position:fixed;z-index:8;left:var(--sl,0px);right:0;bottom:var(--sb,0px);height:var(--shh,0px);border-left:0;
+  transition:height .28s cubic-bezier(.2,.8,.2,1),visibility 0s;overscroll-behavior:contain}
+html:is([data-lay=phone],[data-lay=tabp])[data-sheet="0"] .app>.side{visibility:hidden;transition:height .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+html:is([data-lay=phone],[data-lay=tabp]) .side .tabs{padding-top:4px}
+html:is([data-lay=phone],[data-lay=tabp]) .side .pane{padding:16px max(20px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+html:is([data-lay=phone],[data-lay=tabp]) .side .empty{margin-top:28px!important}
+html:is([data-lay=phone],[data-lay=tabp]) .gbar{top:52px}
+html:is([data-lay=phone],[data-lay=tabp]) .gpane{padding:12px 12px 30px}
+html:is([data-lay=phone],[data-lay=tabp]) .gbar{margin:4px -12px 10px;padding:6px 12px}
+.shandle{position:fixed;z-index:9;left:var(--sl,0px);right:0;bottom:calc(var(--sb,0px) + var(--shh,0px));height:48px;align-items:center;gap:2px;
+  padding:0 max(4px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left));background:var(--surface);border-radius:18px 18px 0 0;
+  box-shadow:0 -4px 18px var(--shade),0 0 0 1px var(--line);transition:bottom .28s cubic-bezier(.2,.8,.2,1);touch-action:none}
+html:is([data-lay=phone],[data-lay=tabp]) .shandle{display:flex}
+html:is([data-lay=phone],[data-lay=tabp]) .app:is(.noside,.fold,.boot) .shandle,html:is([data-lay=phone],[data-lay=tabp])[data-kb] :is(.shandle,.app>.side){display:none}   /* 글자를 치는 동안 판은 비켜 둔다 */
+html.shdrag .app>.side,html.shdrag .shandle{transition:none!important}
+.shgrab{flex:1;align-self:stretch;min-width:0;position:relative;display:flex;align-items:center;padding:6px 12px 0;font-size:14px;font-weight:600;color:var(--ink2)}
+.shgrab i{position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.shgrab span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.shandle .icon svg{transition:transform .2s}
+html[data-sheet="2"] [data-sheetsize] svg{transform:rotate(180deg)}
+html[data-sheet="0"] [data-sheetclose]{display:none}
+/* 판이 덮는 만큼 본문 끝에 여백: 마지막 절도 판 위로 올려 읽을 수 있게 */
+html:is([data-lay=phone],[data-lay=tabp]) .app:not(.noside):not(.fold) .scroll:not(.splitv){padding-bottom:calc(var(--shv,48px) + 40px)}
+html:is([data-lay=phone],[data-lay=tabp]) .app:not(.noside):not(.fold) .pb{padding-bottom:max(40vh,calc(var(--shv,48px) + 40px))}
+html:is([data-lay=phone],[data-lay=tabp]) #toast{bottom:calc(var(--sb,0px) + 64px)}
+/* 보기 판·더보기 판(아래에서 올라오는 둥근 판) */
+.dialog.bs .sec{margin:18px 0 8px}
+.dialog.bs h2{margin-bottom:4px}
+.dialog.bs .seg.full{display:flex;width:100%}
+.dialog.bs .seg.full button{flex:1;padding:7px 6px}
+.vsrow{display:flex;flex-wrap:wrap;gap:8px}
+.vsrow>*{flex:1 1 0}
+.vsrow .sidefold{justify-content:center}
+.vsv{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.35}
+.vsv small{font-size:12px;font-weight:500;color:var(--sub)}
+#vsBox .step{display:flex;align-items:center;gap:12px}
+#vsBox .step b{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#vsBox .step button{width:48px;height:48px;border-radius:12px;background:var(--bg);font-size:20px;font-weight:600}
+#vsBox .tip{margin:8px 0 0}
+.vsgo{display:flex;gap:8px}
+.vsgo .go{flex:1;width:auto;min-width:0}
+.mlist{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.mlist button{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 12px;border-radius:14px;text-align:left;font-size:16px;font-weight:600}
+.mlist button svg{flex:none;width:24px;height:24px;stroke:var(--sub);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mlist button small{display:block;font-size:12.5px;font-weight:400;color:var(--sub)}
+.mlist button[aria-current]{background:var(--tint);color:var(--accent-ink)}
+html[data-lay=tabp] .overlay:has(.dialog.bs){place-items:end center;padding:0}
+html[data-lay=tabp] .dialog.bs{width:min(640px,100%);border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+html[data-touch] .overlay{padding-bottom:var(--kb,0px)}
+
+/* ---------- 3. 탭 세로: 왼쪽 메뉴 + 넓은 본문, 오른쪽 칸은 아래 판으로 ---------- */
+html[data-lay=tabp] .app{grid-template-columns:76px minmax(0,1fr)!important}
+html[data-lay=tabp] .bar:has(#where){flex-wrap:nowrap}
+html[data-lay=tabp] .bar:has(#where) :is(.pair,.go,.chips){display:none}
+
+/* ---------- 4. 휴대폰 ---------- */
+/* 왼쪽 세로 메뉴 → 아래쪽 탭 막대(성경·검색·사전·북마크·더보기) */
+html[data-lay=phone] .app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+html[data-lay=phone] .app>.main{order:1;flex:1;min-height:0;height:auto}
+html[data-lay=phone] .rail{order:2;flex:none;flex-direction:row;align-items:stretch;justify-content:space-around;gap:0;z-index:7;
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-right:0;border-top:1px solid var(--line)}
+html[data-lay=phone] .rail :is(.mark,.grow,[data-view=plan],[data-view=notes],[data-view=present],[data-settings]){display:none}
+html[data-lay=phone] .rail [data-more]{display:flex}
+html[data-lay=phone] .rail button{flex:1 1 0;width:auto;max-width:110px;min-height:58px;padding:7px 0 6px;gap:3px;border-radius:0;font-size:11.5px}
+html[data-lay=phone] .rail button svg{box-sizing:content-box;padding:3px 14px;border-radius:999px}
+html[data-lay=phone] .rail button[aria-current]{background:none}
+html[data-lay=phone] .rail button[aria-current] svg{background:var(--tint)}
+html[data-lay=phone][data-kb] .rail{display:none}
+@media (orientation:landscape){   /* 휴대폰을 눕히면: 탭 막대를 왼쪽 세로로(위아래 자리를 아낀다) */
+  html[data-lay=phone] .app{flex-direction:row}
+  html[data-lay=phone] .rail{order:0;flex-direction:column;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:0;border-right:1px solid var(--line)}
+  html[data-lay=phone] .rail button{flex:none;width:72px;min-height:54px}
+  html[data-lay=phone] .rail button svg{padding:3px 10px}
+}
+/* 머리: 한 줄(‹ 책·장 › 보기) */
+html[data-lay=phone] .bar{flex-wrap:nowrap;gap:2px;min-height:56px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))}
+html[data-lay=phone] .bar h2{font-size:17px;padding-left:8px}
+html[data-lay=phone] .bar:has(#where) :is(.pair,.go,.seg,.spacer,.chips){display:none}
+html[data-lay=phone] .where{flex:1 1 auto;min-width:0;justify-content:center;padding:8px 6px;background:none;font-size:17px;white-space:nowrap}
+/* 본문 */
+html[data-lay=phone] .scroll{padding:0 0 28px}
+html[data-lay=phone] :is(.sheet,.sheet.wide){max-width:none;min-height:100%;border-radius:0;padding:20px max(18px,env(safe-area-inset-right)) 28px max(18px,env(safe-area-inset-left))}
+html[data-lay=phone] .sheet.prep{min-height:0;margin-top:10vh;background:none}
+html[data-lay=phone] h1{font-size:22px}
+html[data-lay=phone] .lead{font-size:13.5px;margin-bottom:16px}
+html[data-lay=phone] .verse{grid-template-columns:34px minmax(0,1fr)}
+html[data-lay=phone] .num{width:34px}
+html[data-lay=phone] .verse.cur{margin:0 -12px;padding-left:12px;padding-right:12px}
+html[data-lay=phone] .inter{grid-column:1/-1}
+html[data-lay=phone] .card{min-width:0;max-width:none;flex:1 1 96px}
+html[data-lay=phone] .foot{flex-wrap:wrap}
+/* 목록 화면 */
+html[data-lay=phone] .field input:is([type=search],[type=text]){min-width:0;flex-basis:100%}
+html[data-lay=phone] .field select{flex:1 1 0;min-width:0}
+html[data-lay=phone] .field .seg{flex:1 1 100%}
+html[data-lay=phone] .field .seg button{flex:1}
+html[data-lay=phone] .item{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 6px}
+html[data-lay=phone] .item .ref{grid-column:1;grid-row:1}
+html[data-lay=phone] .item .txt{grid-column:1/-1;grid-row:2}
+html[data-lay=phone] .item .meta{grid-column:2;grid-row:1;text-align:right}
+html[data-lay=phone] .item.dic{grid-template-columns:minmax(0,1fr) auto}
+html[data-lay=phone] .item.dic .txt{grid-column:1;grid-row:1}
+html[data-lay=phone] .item.dic .o{grid-column:2;grid-row:1}
+html[data-lay=phone] .item.dic .meta{grid-column:1/-1;grid-row:2;text-align:left}
+html[data-lay=phone] .round{grid-template-columns:40px minmax(0,1fr) auto;gap:10px}
+html[data-lay=phone] .pbook{grid-template-columns:minmax(0,1fr);gap:6px}
+html[data-lay=phone] .pbook .nm{display:flex;align-items:center;gap:10px}
+html[data-lay=phone] .pbook .nm small{display:inline}
+html[data-lay=phone] .pbook .ball{margin:0 0 0 auto}
+html[data-lay=phone] .chobar{flex-wrap:nowrap;overflow-x:auto;gap:5px;margin:8px -18px 4px;padding:8px 18px;scrollbar-width:none}   /* 초성 줄은 한 줄로, 옆으로 밀어 본다 */
+html[data-lay=phone] .chobar button{flex:none}
+/* 분할 보기: 칸을 옆으로 밀어 넘긴다(한 칸씩 착 붙게). 눕히면 두 칸씩 */
+html[data-lay=phone] .scroll.splitv{padding:0;container-type:inline-size;scroll-snap-type:x mandatory;scroll-padding-inline:10px}
+html[data-lay=phone] #verses.panes{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc(100cqw - 20px - min(var(--n) - 1, 1) * 34px);
+  width:max-content;min-width:0;padding:10px;column-gap:8px}
+html[data-lay=phone] .vpane{scroll-snap-align:start}
+html[data-lay=phone] .sdiv{display:none}
+@media (orientation:landscape){
+  html[data-lay=phone] #verses.panes{grid-auto-columns:calc((100cqw - 28px) / min(var(--n), 2))}
+}
+/* 겹침 창: 아래에서 올라오는 둥근 판, 닫기 단추는 아래(엄지 닿는 곳) */
+html[data-lay=phone] .overlay{place-items:end stretch;padding:0 0 var(--kb,0px)}
+html[data-lay=phone] .dialog{width:100%!important;max-height:calc(100dvh - var(--kb,0px) - max(24px,env(safe-area-inset-top)));border-radius:22px 22px 0 0;
+  padding:22px max(18px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+html[data-lay=phone] .overlay.ovin .dialog:not(.pk),html[data-lay=tabp] .overlay.ovin .dialog.bs{animation:bsup .26s cubic-bezier(.2,.8,.2,1)}   /* 처음 열 때만(설정을 바꿔 다시 그릴 때는 가만히) */
+@keyframes bsup{from{transform:translateY(48px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.overlay.ovin .dialog{animation:none!important}}
+html[data-lay=phone] .dialog h2{font-size:19px}
+html[data-lay=phone] :is(.dialog .foot,.dialog .form .row){position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:2;   /* 끈끈이 자리는 창의 안쪽 여백만큼 덜 내려가서 그만큼 끌어내린다 */margin:16px -18px calc(-16px - env(safe-area-inset-bottom));
+  padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+html[data-lay=phone] .dialog .form .row .btn,html[data-lay=phone] .dialog .foot .btn{flex:1}
+/* 역본 고르기: 단추 줄을 감싼 .form 이 창 끝에 있어 .form 째로 붙인다(끈끈이는 부모 칸을 못 벗어난다) */
+html[data-lay=phone] .dialog.vers>.form{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:2;margin:16px -18px calc(-16px - env(safe-area-inset-bottom));
+  padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+html[data-lay=phone] .dialog.vers>.form .row{position:static;margin:0;padding:0;border:0}
+html[data-lay=phone] .dialog .foot>span:empty{display:none}
+html[data-lay=phone] .vlist{grid-template-columns:1fr;max-height:none;overflow:visible}
+html[data-lay=phone] .form textarea{min-height:34vh}
+html[data-lay=phone] .set{grid-template-columns:minmax(0,1fr);gap:8px}
+html[data-lay=phone] .set>label{margin-top:10px}
+html[data-lay=phone] .set.more .tip{grid-column:1;margin:0}
+html[data-lay=phone] .set .seg{justify-self:stretch;display:flex}
+html[data-lay=phone] .set .seg button{flex:1;padding:7px 6px}
+html[data-lay=phone] .bkrow .btn{flex:1 1 100%}
+/* 책 고르기: 화면 전체 목록(줄마다 "창세기 ~ 50장") + 아래쪽 초성 자판 */
+html[data-lay=phone] .dialog.pk{display:flex;flex-direction:column;height:100dvh;max-height:none;padding:0;border-radius:0;overflow:hidden}
+html[data-lay=phone] .pk h2{order:1;margin:0;padding:max(16px,env(safe-area-inset-top)) 20px 12px;border-bottom:1px solid var(--line)}
+html[data-lay=phone] .pklist{order:2;flex:1;min-height:0;overflow:auto;padding:0 max(18px,env(safe-area-inset-right)) 16px max(18px,env(safe-area-inset-left))}
+html[data-lay=phone] .pk .sec{position:sticky;top:0;z-index:1;margin:0;padding:14px 4px 6px;background:var(--surface);border-bottom:2px solid var(--line)}
+html[data-lay=phone] .pk .grid:not(.nums){grid-template-columns:1fr;gap:0}
+html[data-lay=phone] .pk .grid:not(.nums) button{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 8px;border-radius:0;border-bottom:1px solid var(--line);background:none;font-size:17px;text-align:left}
+html[data-lay=phone] .pk .grid:not(.nums) button.on{background:var(--tint);color:var(--accent-ink)}
+html[data-lay=phone] .pk .grid button small{display:inline;font-size:13px;font-weight:500;color:var(--faint)}
+html[data-lay=phone] .pk .grid.nums{padding-top:16px}
+html[data-lay=phone] .pkkeys{order:3;padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -6px 20px var(--shade)}
+html[data-lay=phone] .pkkeys .lead{display:none}
+html[data-lay=phone] .pkkeys .keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0}
+html[data-lay=phone] .pkkeys .keys button{width:auto;height:48px;border-radius:12px;background:var(--surface);box-shadow:0 1px 2px var(--shade)}
+html[data-lay=phone] .pkkeys .typed{grid-column:span 3;min-width:0}
+html[data-lay=phone] .pkkeys .typed:empty::before{content:"초성으로 찾기";color:var(--faint);font-size:14px;font-weight:500;letter-spacing:0}
+html[data-lay=phone] .pkkeys .pkx{display:block;grid-column:span 3;font-size:15px;font-weight:600}
+html[data-lay=phone] .pkfoot{order:4;display:flex;gap:8px;margin:0;padding:12px max(18px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));border-top:1px solid var(--line)}
+html[data-lay=phone] .pkfoot .btn{flex:1}
+html[data-lay=phone] .pkfoot .pkx{display:block}
+/* 그랜드 종합 주석은 판을 화면 가득 */
+html[data-lay=phone] .gbar{font-size:13px}
+.gfit{white-space:nowrap}
+.gtip{margin:-4px 2px 10px}
+
+/* 손잡이 줄에 고른 낱말의 뜻만 보일 때(판은 닫힌 채) */
+.shandle.peek .shgrab span{display:flex;align-items:baseline;gap:8px;min-width:0}
+.shandle.peek .shgrab b{font-size:19px;font-weight:400;line-height:1;color:var(--ink);flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.shandle.peek .shgrab b.h{font-size:21px}
+.shandle.peek .shgrab em{font-style:normal;font-size:13px;font-weight:500;color:var(--ink2);flex:none}
+.shandle.peek .shgrab u{text-decoration:none;font-size:14px;font-weight:700;color:var(--accent-ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html[data-sheet="0"] .shandle.pop{animation:shpop .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes shpop{0%{transform:translateY(0)}40%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){html[data-sheet="0"] .shandle.pop{animation:none}}
+
+/* 프레젠테이션: 휴대폰에서는 머리 줄 단추를 줄이고, 안내 글은 다음 줄로 */
+html[data-lay=phone] #bar [data-pexport],html[data-lay=phone] #bar [data-pstart]{padding-inline:12px;font-size:14px}
+html[data-lay=phone] .pnav{flex-wrap:wrap}
+html[data-lay=phone] .pnav .pwtip{flex-basis:100%;order:9}
+html[data-lay=phone] .pnav{padding:0 12px}
+
+/* ---- 1.3.2 ---- */
+html[data-touch] .vrail{width:44px;gap:5px}
+html[data-touch] .vrail button{width:44px;height:44px;font-size:13.5px}
+html[data-lay=phone] .readwrap{display:contents}
+html[data-lay=phone] .vrail{display:none}
+html[data-touch] .cells.sc button{width:auto;min-width:60px;height:44px;padding:0 12px;font-size:13.5px}
+html[data-touch] .gv{padding:6px 8px}
+html[data-touch] .pst input{min-height:44px}
+html[data-lay=phone] .sdays{grid-template-columns:1fr}
+html[data-lay=phone] .sday{grid-template-columns:1fr;gap:6px}
+html[data-lay=phone] .sday .sd b{display:inline;margin-right:8px}
+html[data-lay=phone] .stoday{flex-direction:column;align-items:stretch}
+html[data-lay=phone] .bar h2 + .seg button{padding:7px 10px}
+
+/* 1.3.3 온라인 업데이트: 알림 줄은 아래 메뉴 줄 위에, 휴대폰에서는 단추를 줄 바꿔 놓는다 */
+html:is([data-lay=phone],[data-lay=tabp]) .updbar{bottom:calc(var(--sb,0px) + 64px)}
+html[data-lay=phone] .updbar{left:12px;right:12px;justify-content:space-between}
+html[data-touch] .updbar .btn{padding:10px 16px;font-size:14.5px}html[data-touch] .updbar .icon{width:40px;height:40px}
+html[data-lay=phone] #updBox .foot{flex-wrap:wrap;gap:10px}html[data-lay=phone] #updBox .updbtns{flex:1 1 100%;order:-1}html[data-lay=phone] #updBox .updbtns .btn{flex:1}
+html[data-lay=phone] .bk.upd .updlab{flex:1 1 100%}
+
+/* ---- 1.3.6: 손가락에 맞춘 북마크 표·수첩 ---- */
+html[data-touch] .bm{width:34px;height:36px;margin-left:-6px}
+html[data-touch] .memo{width:34px;height:32px}
+html[data-touch] :is(.bm,.memo,.vtag,#bmtab,.bmx,.bmrow [data-go]):active{opacity:.6}
+html[data-touch] .vtag{padding:6px 12px;font-size:13.5px}
+html[data-lay=phone] #bmtab{width:20px;height:54px;top:12px;opacity:.94}
+html[data-lay=phone] #bmtab svg{width:14px;height:14px}
+html[data-touch] #bmtab::after{content:"";position:absolute;inset:-8px -14px -8px 0}   /* 누르는 자리는 보이는 것보다 넓게 */
+html[data-lay=phone] #bmpop{top:12px}
+html[data-lay=phone] .nform textarea{min-height:24vh}
+
+/* ---- 1.3.7: 휴대폰 — 큰 북마크·수첩 아이콘, 절 이동 표와 둥근 단추 ---- */
+html[data-touch] :is(.bm,.memo) svg{width:26px;height:26px}
+html[data-touch] .bm{width:40px;height:42px;margin-left:-8px}
+html[data-touch] .memo{width:40px;height:36px}
+html[data-lay=phone] #vjtab:not([hidden]){display:grid;place-items:center;position:absolute;left:0;top:76px;width:20px;height:54px;border-radius:0 8px 8px 0;
+  background:var(--surface);color:var(--sub);font-size:11.5px;font-weight:700;box-shadow:0 1px 4px var(--shade),0 0 0 1px var(--line);opacity:.94}
+html[data-lay=phone] #vjtab[aria-pressed=true]{background:var(--tint);color:var(--accent-ink)}
+html[data-lay=phone] #vjtab::after{content:"";position:absolute;inset:-8px -14px -8px 0}
+html[data-lay=phone] #vjtab:active{opacity:.6}
+html[data-lay=phone][data-vjon] .vrail{display:flex;position:fixed;z-index:7;left:8px;top:auto;bottom:calc(var(--sb,0px) + var(--shh,0px) + 60px);padding:0;gap:6px}
+html[data-lay=phone][data-vjon] .vrail button{background:var(--hover2);color:var(--ink);box-shadow:0 2px 8px var(--shade),0 0 0 1px var(--line);opacity:.95}

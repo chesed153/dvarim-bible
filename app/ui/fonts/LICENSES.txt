@@ -1,0 +1,7 @@
+드바림 성경에 담긴 글꼴
+
+Wanted Sans           메뉴와 설정              원티드랩            SIL OFL 1.1 (wanted-sans/OFL.txt)
+KoPubWorld 바탕       성경 본문 한글, 영문     한국출판인회의      KoPub 서체 라이선스 (kopub/LICENSE.md). 글꼴 자체의 유료 판매 금지
+Gentium Book Plus     헬라어                   SIL International   SIL OFL 1.1
+Noto Serif Hebrew     히브리어                 Google              SIL OFL 1.1
+Pretendard 1.3.9: SIL Open Font License 1.1 (pretendard/LICENSE.txt), https://github.com/orioncactus/pretendard

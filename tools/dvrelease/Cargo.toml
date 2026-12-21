@@ -1,0 +1,17 @@
+[package]
+name = "dvrelease"
+version = "0.1.0"
+edition = "2021"
+
+# 드바림 성경 온라인 업데이트의 배포 도구: 서명 열쇠 만들기, 안내문(latest.json) 만들기, 안내문 확인.
+# 서명 확인 코드는 앱의 update_core.rs를 그대로 가져다 쓴다(둘이 어긋날 수 없게).
+[dependencies]
+ed25519-dalek = "2"
+sha2 = "0.10"
+getrandom = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+strip = true
