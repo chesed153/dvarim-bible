@@ -27,7 +27,7 @@ env:
   CFG: '{"bundle":{"resources":[],"macOS":{"signingIdentity":"-"}}}'   # 자료 없이, 임시 서명
 jobs:
   check:
-    runs-on: macos-latest
+    runs-on: macos-15-intel   # 애플 실리콘 서버가 붐벼 차례를 못 잡을 때가 있어 인텔 서버를 쓴다(겸용 앱은 여기서도 만들어진다)
     permissions:
       contents: write   # 자료 없는 앱 꾸러미를 mac-app 배포판에 올린다
     env:
@@ -112,7 +112,7 @@ jobs:
           path: packed.zip
   verify:
     needs: pack
-    runs-on: macos-latest
+    runs-on: macos-15-intel   # 애플 실리콘 서버가 붐벼 차례를 못 잡을 때가 있어 인텔 서버를 쓴다(겸용 앱은 여기서도 만들어진다)
     steps:
       - uses: actions/download-artifact@v4
         with:
