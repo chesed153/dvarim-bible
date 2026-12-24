@@ -20,7 +20,7 @@ const ANDROID = () => OS === 'android';
 const MOBILE = () => OS === 'android' || OS === 'ios';   // 휴대폰·탭 앱(아이폰·아이패드 포함)
 const MAC = () => OS === 'macos';
 setOS();
-const KS = s => TOUCH ? '' : MAC() ? s.replace(/Ctrl\+/g, '⌘') : s;   // 단축키 안내는 터치 화면에서 감춘다. 맥은 Ctrl 대신 ⌘
+const KS = s => TOUCH ? '' : MAC() ? s.replace(/Ctrl\+/g, '⌘').replace(/Alt\+/g, '⌥') : s;   // 단축키 안내는 터치 화면에서 감춘다. 맥은 Ctrl 대신 ⌘
 /* 화면 배치: phone 휴대폰(폭 768 미만, 또는 짧은 변이 600 미만인 터치 기기 — 가로로 눕혀도), tabp 탭 세로(1100 이하 터치), 그 밖은 PC 배치 */
 function layout() {
   const lay = innerWidth < 768 || (TOUCH && Math.min(screen.width, screen.height) < 600) ? 'phone' : TOUCH && innerWidth <= 1100 ? 'tabp' : '';
@@ -806,7 +806,8 @@ document.addEventListener('pointerdown', e => {
   pane.classList.add('holding');
   h.t = setTimeout(() => {
     if (AR.hold !== h) return; arCancelHold(); AR.eat = true;   // 손을 떼면 오는 누르기(역본 고르기)는 먹는다
-    arEnter(); arStart(pane, { clientX: h.x, clientY: h.y, pointerId: h.id }); arLift();   // 휴대폰처럼 누른 채로 바로 끌 수 있다
+    arEnter(); pane.querySelector('.shb')?.focus({ preventScroll: true });   // 사파리는 눌러도 초점을 주지 않아 ←→가 칸을 못 찾는다
+    arStart(pane, { clientX: h.x, clientY: h.y, pointerId: h.id }); arLift();   // 휴대폰처럼 누른 채로 바로 끌 수 있다
     pane.style.translate = '0 -4px';
   }, AR_HOLD);
 });
@@ -826,8 +827,8 @@ window.addEventListener('keydown', e => {
   if (!AR.on) return;
   if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); return arEnd(); }
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  const p = document.activeElement && document.activeElement.closest && document.activeElement.closest('#verses.panes .vpane'); if (!p) return;
-  e.preventDefault(); e.stopPropagation();
+  const p = document.activeElement && document.activeElement.closest && document.activeElement.closest('#verses.panes .vpane');
+  e.preventDefault(); e.stopPropagation(); if (!p) return;
   const ps = $$('#verses.panes .vpane'), i = ps.indexOf(p), j = i + (e.key === 'ArrowLeft' ? -1 : 1); if (j < 0 || j >= ps.length) return;
   const o = ps.map((_, k) => k); o.splice(i, 1); o.splice(j, 0, i);
   arCommit(o).then(() => { const b = $$('#verses.panes .vpane')[j]; if (b) $('.shb', b).focus(); });
@@ -2902,6 +2903,12 @@ function pzWire(w) {
   w.addEventListener('click', e => { if (Date.now() - GZ.dragAt < 300) { e.stopPropagation(); e.preventDefault(); } }, true);   // 끌기를 마친 손은 누름이 아니다
   w.addEventListener('dblclick', e => { if (e.target.closest('.gpg')) { e.preventDefault(); gZoom((G.zoom || 1) > 1 ? 1 : 2, e.clientX, e.clientY); } });
   w.addEventListener('dragstart', e => e.preventDefault());
+  if (MAC()) {   // 맥 트랙패드 벌리기는 ctrl+휠이 아니라 gesture 이벤트로 온다
+    let z0 = 1;
+    w.addEventListener('gesturestart', e => { e.preventDefault(); z0 = G.zoom || 1; });
+    w.addEventListener('gesturechange', e => { e.preventDefault(); gZoom(z0 * e.scale, e.clientX, e.clientY); });
+    w.addEventListener('gestureend', e => e.preventDefault());
+  }
   if (!TOUCH) return;
   w.addEventListener('touchstart', e => {
     if (e.touches.length !== 2) return;
@@ -2993,7 +3000,7 @@ async function boot() {
     if (r) await prepWait(r, retry => TAURI.invoke('prep', { retry }));
   } else if (QS.get('prep')) { const call = prepDemo(QS.get('prep')); await prepWait(await call(false), call); }
   layout(); if (sheetMode()) { ROOT.dataset.sheet = 0; sheetPlace(); }
-  if (TOUCH) $('[data-settings]').title = '설정';
+  if (TOUCH || MAC()) $('[data-settings]').title = '설정' + KS(' (Ctrl+,)');
   await init();
   updStart();
 }
