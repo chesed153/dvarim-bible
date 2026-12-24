@@ -50,7 +50,8 @@ const day = iso => { const d = new Date(iso); return `${d.getFullYear()}.${d.get
 
 const S = { view: 'read', b: 43, c: 1, v: 1, base: 0, cmp: [], study: false, sel: null, open: new Set(), cur: 0,
   tab: 'word', lexLang: 'ko', comm: 0, fs: 18.5, theme: 'system', sw: 500, lh: 1.95, os: 1, search: { text: '', vid: 0, range: 'all' },
-  split: false, splitW: {}, splitSide: false, splitSync: true, splitTint: {}, tapOpen: false, rng: null, anc: 0, pick: false, copyRef: true, xrefShow: true, quick: true, quickKeys: ['ctrl+13'], quickCustom: '', quickFmt: fmtFix(), pres: null, updAuto: true, updSkip: '', font: 'batang', cmpTag: true, vline: true, vjOn: false };
+  split: ROOT.dataset.lay !== 'phone' && !ANDROID(), splitW: {}, splitSide: false, splitSync: true, splitTint: {}, tapOpen: false, rng: null, anc: 0, pick: false, copyRef: true, xrefShow: true, quick: true, quickKeys: ['ctrl+13'], quickCustom: '', quickFmt: fmtFix(), pres: null, updAuto: true, updSkip: '', font: 'batang', cmpTag: true, vline: true, vjOn: false };
+S.grandMode = 'scroll';   // 그랜드 주석 보기: scroll 이어서 보기(기본) | page 한 쪽씩 넘기기
 /* 본문 글꼴: 앱에 든 글꼴과 기기 글꼴 가운데 고른다(영어 대조 본문과 원어는 제 글꼴 그대로) */
 const FONTS = { batang: ['명조', ''], gothic: ['고딕', '"Wanted Sans Variable","Malgun Gothic","Apple SD Gothic Neo",sans-serif'], pretendard: ['프리텐다드', '"Pretendard Variable","Malgun Gothic","Apple SD Gothic Neo",sans-serif'], system: ['기기 글꼴', 'system-ui,sans-serif'] };
 const T = { books: [], bk: {}, versions: [], ver: {}, alias: {}, rev: {} };
@@ -86,8 +87,10 @@ async function init() {
       if (k === 'base' && T.ver[x]) S.base = x;
       if (k === 'cmp') S.cmp = x.filter(i => T.ver[i]);
       if (k === 'font' && FONTS[x]) S.font = x; if (k === 'cmpTag') S.cmpTag = !!x; if (k === 'vline') S.vline = !!x; if (k === 'vjOn') S.vjOn = !!x;
-      if (k === 'fs') S.fs = x; if (k === 'theme') S.theme = x; if (k === 'sw') S.sw = x; if (k === 'lh') S.lh = x; if (k === 'os') S.os = x; if (k === 'lexLang') S.lexLang = x; if (k === 'sideW') S.sideW = x; if (k === 'grandW') S.grandW = x; if (k === 'study') S.study = x;
-      if (k === 'split') S.split = !!x; if (k === 'splitSide') S.splitSide = !!x; if (k === 'splitSync') S.splitSync = !!x; if (k === 'splitW' && x && typeof x === 'object') S.splitW = x; if (k === 'splitTint' && x && typeof x === 'object') S.splitTint = x; if (k === 'copyRef') S.copyRef = !!x; if (k === 'tapOpen') S.tapOpen = !!x; if (k === 'planTab') PLN.tab = x === 'sched' ? 'sched' : 'chart'; if (k === 'planStart' && /^\d{4}-\d\d-\d\d$/.test(x)) PLN.start = x; if (k === 'planKind') PLN.kind = x === 'two' ? 'two' : 'book'; if (k === 'planStart2' && /^\d{4}-\d\d-\d\d$/.test(x)) PLN.start2 = x; if (k === 'xrefShow') S.xrefShow = !!x; if (k === 'quick') S.quick = !!x; if (k === 'quickKeys' && Array.isArray(x)) S.quickKeys = qkClean(x); if (k === 'quickCustom' && typeof x === 'string') S.quickCustom = qkOk(x) ? x : ''; if (k === 'quickFmt') S.quickFmt = fmtFix(x); if (k === 'pres') S.pres = x;
+      if (k === 'fs') S.fs = x; if (k === 'theme') S.theme = x; if (k === 'sw') S.sw = x; if (k === 'lh') S.lh = x; if (k === 'os') S.os = x; if (k === 'lexLang') S.lexLang = x; if (k === 'sideW') S.sideW = x; if (k === 'grandW') S.grandW = x; if (k === 'study' && ROOT.dataset.lay !== 'phone') S.study = x;
+      if (k === 'split2' && ROOT.dataset.lay !== 'phone') S.split = !!x;   /* 휴대폰은 언제나 [함께 읽기]로 연다(1.3.9, 에이레 결정). 안드로이드 탭은 처음만 [함께 읽기], 그 뒤로는 쓰던 방식. 1.3.8에서 첫 화면이 바뀌어 전의 split 값은 쓰지 않는다. 고른 뒤에는 그대로 기억 */ if (k === 'splitSide') S.splitSide = !!x; if (k === 'splitSync') S.splitSync = !!x; if (k === 'splitW' && x && typeof x === 'object') S.splitW = x; if (k === 'splitTint' && x && typeof x === 'object') S.splitTint = x; if (k === 'copyRef') S.copyRef = !!x; if (k === 'tapOpen') S.tapOpen = !!x; if (k === 'planTab') PLN.tab = x === 'sched' ? 'sched' : 'chart'; if (k === 'planStart' && /^\d{4}-\d\d-\d\d$/.test(x)) PLN.start = x; if (k === 'planKind') PLN.kind = x === 'two' ? 'two' : 'book'; if (k === 'planStart2' && /^\d{4}-\d\d-\d\d$/.test(x)) PLN.start2 = x; if (k === 'xrefShow') S.xrefShow = !!x; if (k === 'quick') S.quick = !!x; if (k === 'quickKeys' && Array.isArray(x)) S.quickKeys = qkClean(x); if (k === 'quickCustom' && typeof x === 'string') S.quickCustom = qkOk(x) ? x : ''; if (k === 'quickFmt') S.quickFmt = fmtFix(x); if (k === 'pres') S.pres = x;
+      if (k === 'grandMode') S.grandMode = x === 'page' ? 'page' : 'scroll';
+      if (k === 'sideFold') S.sideFold = !!x;   // 오른쪽 칸 접기(분할 보기 밖)
     } catch (e) {}
   }
   S.pres = presFix(S.pres);
@@ -119,7 +122,7 @@ function initGrip() {
   const g = $('#grip'), app = $('.app'); let on = false;
   const key = () => app.classList.contains('grand') ? 'grandW' : 'sideW';
   const set = w => { S[key()] = Math.round(Math.max(300, Math.min(innerWidth - 456, w))); applySide(); };
-  const done = () => { save(key(), S[key()] || null); if (app.classList.contains('grand') && $('#gcanvas')) drawGrand(); };
+  const done = () => { save(key(), S[key()] || null); if (app.classList.contains('grand') && $('#gwrap .gpg')) drawGrand(true); };
   const unwide = () => { if (app.classList.contains('gwide')) { G.wide = false; app.classList.remove('gwide'); } };
   g.addEventListener('pointerdown', e => { if (e.button) return; on = true; g.setPointerCapture(e.pointerId); document.body.classList.add('resizing'); unwide(); e.preventDefault(); });
   g.addEventListener('pointermove', e => { if (on) set(innerWidth - e.clientX); });
@@ -272,6 +275,7 @@ async function show(view) {
   if (view === 'read') lyClosed('view'); else lyOpen('view', () => show('read'));   // 뒤로 단추로 성경 화면에 돌아온다
   sheetSet(0);
   $('.app').classList.toggle('noside', view !== 'read' && view !== 'dict'); $('.app').classList.remove('grand', 'fold'); $('#scroll').classList.remove('splitv');
+  foldApply();
   $('#scroll').scrollTop = 0;
   await ({ read: viewRead, dict: viewDict, search: viewSearch, marks: viewMarks, plan: viewPlan, notes: viewNotes, present: viewPresent })[view]();
   show.back = view === 'read' ? null : back;
@@ -538,7 +542,7 @@ async function viewRead() {
     <button class="icon" data-nav="1" title="다음 장${KS(' (Alt+U)')}"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
     <span class="pair"><button class="icon" data-back="-1" title="직전에 보던 곳으로${KS(' (Ctrl+←, 마우스 뒤로 버튼)')}"${HIST.i > 0 ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="icon" data-back="1" title="다시 앞으로${KS(' (Ctrl+→, 마우스 앞으로 버튼)')}"${HIST.i < HIST.list.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></span>
     <input class="go" id="goto" placeholder="창 5:3 또는 5:3" title="성경절 바로 가기 · 행 2:14, 36-47처럼 여러 구절을 적으면 한 화면에 모아 봅니다${KS(' (Alt+D)')}" autocomplete="off" enterkeyhint="go">
-    <div class="seg"><button data-mode="read" aria-pressed="${!S.split && !S.study}">읽기</button><button data-mode="study" aria-pressed="${!S.split && S.study}">원어 펼쳐 보기</button><button data-mode="split" aria-pressed="${S.split}" title="여러 역본을 칸마다 따로 넘기며 나란히 (베들레헴처럼)">분할 보기 (베들레헴)</button></div>
+    <div class="seg">${modeBtns()}</div>
     <span class="spacer"></span>
     <div class="chips">${S.split ? `<button class="chip" data-sync aria-pressed="${S.splitSync}" title="한 칸을 넘기면 다른 칸도 같은 절로 따라갑니다">함께 넘기기</button>`   // 분할 보기: 역본은 칸 머리에서 바꾼다
         : `<button class="chip" id="pickBase" aria-pressed="true">${esc(base.name)}</button>
@@ -547,13 +551,14 @@ async function viewRead() {
     <button class="vbtn" data-viewsheet aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>보기</button>`;   // 휴대폰·탭 세로에서만 보인다(touch.css)
   const fold = S.split && !S.splitSide;
   $('.app').classList.toggle('fold', fold); $('#scroll').classList.toggle('splitv', S.split);
+  foldApply();   // 분할 보기 ↔ 읽기를 오가면 접힘 표시도 그 방식의 것으로
   if (S.split) {
     const cols = splitCols(), n = cols.length;
     $('#view').innerHTML = `<div id="verses" class="panes" style="--n:${n};grid-template-columns:${splitTpl(n)}">${cols.map(paneHtml).join('')}
       ${cols.slice(1).map((x, i) => `<div class="sdiv" data-i="${i}" role="separator" aria-orientation="vertical" tabindex="0" aria-label="${esc(cols[i].ver.name)} 칸과 ${esc(x.ver.name)} 칸의 너비 조절" title="끌어서 칸 너비 조절 · 두 번 누르면 같은 너비로"></div>`).join('')}</div>`;
     splitWire();
   } else {
-    SRO.disconnect();
+    SRO.disconnect(); AR.on = false;
     $('#view').innerHTML = `<div class="readwrap">${vrailHtml()}<article class="sheet"><h1>${bk.name} ${S.c}장</h1>
     <p class="lead">낱말을 누르면 같은 원어가 쓰인 자리가 함께 밝혀집니다. 절 번호를 누르면 원어 분해가 펼쳐집니다.</p>
     <div id="verses">${CH.vs.length ? CH.vs.map(verseHtml).join('') : '<p class="blank">이 역본에는 이 장의 본문이 없습니다.</p>'}</div>
@@ -571,7 +576,38 @@ async function viewRead() {
 /* ---------- 분할 보기(베들레헴처럼): 역본마다 따로 넘기는 칸. 절은 이어지는 글로, 절 번호는 내어쓰기 ---------- */
 const SMIN = 200;   // 칸의 가장 좁은 너비(px). app.css의 .panes min-width와 같이 바꾼다
 const splitCols = () => [{ base: true, ver: T.ver[S.base] }, ...CH.cmp];
-const sideShown = () => !(S.view === 'read' && S.split && !S.splitSide);
+/* 오른쪽 칸 접기: 분할 보기는 전부터 있던 S.splitSide(따로 기억), 그 밖의 읽기·사전은 S.sideFold. 휴대폰·탭 세로는 아래 판이라 접지 않는다 */
+const foldSplit = () => S.view === 'read' && S.split;
+const sideFolded = () => foldSplit() ? !S.splitSide : !!S.sideFold && (S.view === 'read' || S.view === 'dict') && !sheetMode();
+let SIDE_STALE = false;   // 접힌 동안 건너뛴 그리기가 있으면 펼 때 다시 그린다
+/* 분할 보기 밖의 접힘 표시(.sfold — 묶음 접기 .fold와 겹치지 않게 다른 이름)와 손잡이·단추 안내 */
+function foldApply() {
+  const on = sideFolded(), app = $('.app'), k = KS(' (Ctrl+\\)'); app.classList.toggle('sfold', on && !foldSplit());
+  $('#unfold').hidden = !on || sheetMode(); $('#sfoldbtn').hidden = on || sheetMode();
+  $('#unfold').title = '낱말 풀이·주석 펴기' + k; $('#sfoldbtn').title = '낱말 풀이·주석 칸 접기' + k;
+}
+/* 본문 너비가 바뀌어도 보던 절이 같은 자리에: 바꾸기 전에 부르고, 돌려받은 함수를 바꾼 뒤에 부른다 */
+function readAnchor() {
+  const sc = $('#scroll'), top = sc.getBoundingClientRect().top, v = $$('#verses .verse').find(x => x.getBoundingClientRect().bottom > top);
+  if (!v) return null; const r = v.getBoundingClientRect(), f = (top - r.top) / (r.height || 1);
+  return () => { const n = v.getBoundingClientRect(); sc.scrollTop += n.top + f * n.height - top; };
+}
+/* 접기·펴기. soon: 곧이어 칸을 그리는 동작(주석 보기·관주 열기·사전 낱말)이라 여기서는 그리지 않는다 */
+function sideFold(on, soon) {
+  if (sideFolded() === on || (sheetMode() && !foldSplit()) || (S.view !== 'read' && S.view !== 'dict')) return;   // 아래 판 배치에서는 분할 보기의 접기만
+  const pb = $('#verses .pb'), at = pb && paneAt(pb), keep = !at && S.view === 'read' && readAnchor();
+  if (foldSplit()) { S.splitSide = !on; save('splitSide', S.splitSide); $('.app').classList.toggle('fold', on); $$('[data-sidefold]').forEach(b => { b.outerHTML = foldBtnHtml(); }); }
+  else { S.sideFold = on; save('sideFold', on ? 1 : null); }
+  foldApply();
+  if (at) requestAnimationFrame(() => splitTo(...at)); else if (keep) keep();   // 칸 너비가 바뀌어도 보던 절 그대로
+  if (on) return;
+  if (!sheetMode()) anim($('#side'), 'm-unfold', 360);
+  if (soon) return;
+  if (foldSplit() || SIDE_STALE || !$('#gwrap')) side(); else drawGrand(true);   // 그랜드 주석은 다시 받지 않고 넓어진 폭에 맞춰 다시 그린다
+}
+/* 보는 방식 세 가지. 이름은 1.3.8부터: 읽기(= 전의 분할 보기, S.split), 함께 읽기(= 전의 읽기), 원어 펼쳐 보기(S.study) */
+const modeBtns = () => [['split', '읽기', '역본마다 칸을 나누어 나란히 읽습니다 (베들레헴처럼)'], ['read', '함께 읽기', '한 절 아래에 대조 역본과 원어를 함께 보입니다'], ['study', '원어 펼쳐 보기', '절마다 원어 분해를 펼쳐 보입니다']]
+  .map(([m, name, tip]) => `<button data-mode="${m}" aria-pressed="${m === (S.split ? 'split' : S.study ? 'study' : 'read')}" title="${tip}">${name}</button>`).join('');
 const foldBtnHtml = () => `<button class="btn soft sidefold" data-sidefold aria-pressed="${!!S.splitSide}" title="오른쪽 낱말 풀이·주석·관주 칸을 ${S.splitSide ? '접습니다' : '폅니다'}"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M14.5 4.5v15"/>${S.splitSide ? '<path d="m9 10 2 2-2 2"/>' : '<path d="m11 10-2 2 2 2"/>'}</svg>${S.splitSide ? '풀이 칸 접기' : '풀이 칸 펴기'}</button>`;
 function splitTpl(n) {
   const w = S.splitW[n], ok = Array.isArray(w) && w.length === n && w.every(x => x > 0);
@@ -649,6 +685,7 @@ function splitWire() {
   });
   $$('.pb', g).forEach(pb => { pb._pv = $$('.pv', pb); pb._vs = pb._pv.map(p => +p.dataset.v); pb.onscroll = () => paneScrolled(pb); });
   if (S.cur > 1) splitTo(S.cur);
+  arWire(g);
 }
 /* 함께 넘기기: 한 칸을 넘기면 다른 칸도 같은 절(절 안의 같은 비율)이 맨 위에 오게 한다 */
 const PTOP = 6;   // 맨 위 절 위에 남기는 틈(px)
@@ -684,6 +721,117 @@ function splitSeen() {
   if (c && c.offsetTop + c.offsetHeight > pb.scrollTop && c.offsetTop < pb.scrollTop + pb.clientHeight) return S.cur;
   const at = paneAt(pb); return at ? at[0] : S.cur;
 }
+/* ---------- 칸 옮기기(1.3.9, 에이레 요청): [읽기]에서 칸 머리를 길게 누르면 휴대폰 홈 화면처럼 칸들이 살짝 작아져 흔들리고,
+   잡은 칸이 떠올라 손(마우스)을 따라온다. 다른 칸은 비켜서고, 놓으면 그 자리에 내려앉는다. 흔들리는 동안에는 칸 어디를 잡아도 옮길 수 있고
+   [완료]·Esc·칸 밖 누르기로 끝낸다. 맨 앞 칸이 기준 역본이다. 칸의 너비와 바탕색은 역본을 따라간다. 움직임 모양은 app.css '칸 옮기기' ---------- */
+const AR = { on: false, hold: null, drag: null, eat: false };
+const AR_HOLD = 450;   // 길게 누르기(ms)
+function arWire(g) {
+  if (!g) return;
+  g.classList.toggle('arrange', AR.on);
+  $$('.vpane', g).forEach((p, i) => p.style.setProperty('--jd', -(i * 0.11 + (i % 2) * 0.13).toFixed(2) + 's'));   // 흔들림이 칸마다 엇갈리게
+  const bar = $('.arbar', g);
+  if (!AR.on) { if (bar) bar.remove(); return; }
+  const msg = `끌어서 칸 자리를 바꿉니다 · 기준 역본은 맨 앞 칸(${esc(T.ver[S.base].name)})`;
+  if (bar) $('span', bar).innerHTML = msg; else g.insertAdjacentHTML('beforeend', `<div class="arbar" role="status"><span>${msg}</span><button data-ardone>완료</button></div>`);
+}
+function arEnter() {
+  const g = $('#verses.panes'); if (!g || AR.on) return;
+  AR.on = true; arWire(g); if (navigator.vibrate) navigator.vibrate(12);
+}
+function arEnd() {
+  const g = $('#verses.panes'); AR.on = false; arCancelHold(); if (g) arWire(g);
+}
+function arCancelHold() { if (!AR.hold) return; clearTimeout(AR.hold.t); AR.hold.pane.classList.remove('holding'); AR.hold = null; }
+function arStart(pane, e) {
+  const g = pane.parentElement, ps = $$('.vpane', g);
+  const gap = ps[1] ? ps[1].offsetLeft - ps[0].offsetLeft - ps[0].offsetWidth : 0;
+  AR.drag = { g, ps, gap, i: ps.indexOf(pane), to: ps.indexOf(pane), x0: e.clientX, y0: e.clientY, dx: 0, id: e.pointerId, pane, go: false };
+  try { pane.setPointerCapture(e.pointerId); } catch (err) {}
+}
+function arLift() {
+  const d = AR.drag; d.go = true; AR.eat = true;
+  d.pane.classList.add('lift'); d.g.classList.add('dragging'); document.body.classList.add('resizing');
+}
+const arOrder = d => { const o = d.ps.map((_, k) => k).filter(k => k !== d.i); o.splice(d.to, 0, d.i); return o; };
+function arLayout(d) {   // 새 차례대로 놓일 자리까지 다른 칸들을 밀어 둔다(잡은 칸이 내려앉을 자리는 home)
+  let x = d.ps[0].offsetLeft;
+  arOrder(d).forEach(k => { const p = d.ps[k], sh = x - p.offsetLeft; if (k === d.i) d.home = sh; else p.style.translate = Math.abs(sh) < 1.5 ? '' : sh + 'px 0'; x += p.offsetWidth + d.gap; });
+}
+function arMove(e) {
+  const d = AR.drag; if (!d || e.pointerId !== d.id) return;
+  if (!d.go) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 4) return; arLift(); }
+  const g0 = d.ps[0].offsetLeft, last = d.ps[d.ps.length - 1], p = d.pane;
+  d.dx = Math.max(g0 - p.offsetLeft - 40, Math.min(last.offsetLeft + last.offsetWidth - p.offsetLeft - p.offsetWidth + 40, e.clientX - d.x0));   // 칸 줄 밖으로 멀리 나가지 않게
+  const cx = p.offsetLeft + p.offsetWidth / 2 + d.dx;
+  const to = d.ps.reduce((n, q, k) => n + (k !== d.i && q.offsetLeft + q.offsetWidth / 2 < cx ? 1 : 0), 0);
+  if (to !== d.to) { d.to = to; arLayout(d); if (navigator.vibrate) navigator.vibrate(6); }
+  p.style.translate = d.dx + 'px -4px';
+}
+function arDrop(e) {
+  const d = AR.drag; if (!d || (e && e.pointerId !== d.id)) return;
+  AR.drag = null; document.body.classList.remove('resizing'); d.g.classList.remove('dragging');
+  if (!d.go) return;
+  arLayout(d);
+  const p = d.pane; p.classList.remove('lift'); p.classList.add('settle'); p.style.translate = d.home ? d.home + 'px 0' : '';
+  const done = () => { p.classList.remove('settle'); if (d.to === d.i) { d.ps.forEach(x => x.style.translate = ''); return; } arCommit(arOrder(d)); };
+  if (RMO()) done(); else setTimeout(done, 320);
+}
+/* 정한 차례(지금 칸 번호들의 새 차례)대로 기준·대조 역본을 바꾸고 다시 그린다. 칸마다 보던 자리는 그대로 */
+async function arCommit(o) {
+  const cols = splitCols(), n = cols.length, pbs = $$('#verses .vpane .pb');
+  if (o.length !== n) return;
+  const vids = o.map(k => cols[k].ver.vid), tops = new Map(cols.map((x, k) => [x.ver.vid, pbs[k] ? pbs[k].scrollTop : 0]));
+  cols.forEach((x, k) => { const v = x.ver.vid; if (!TINTS[S.splitTint[v]]) S.splitTint[v] = tintOf(v, k); });   // 처음 색은 자리마다 정해지므로 옮기는 칸의 색을 붙박는다
+  const w = S.splitW[n]; if (Array.isArray(w) && w.length === n) S.splitW[n] = o.map(k => w[k]);
+  S.base = vids[0]; S.cmp = [...vids.slice(1), ...S.cmp.filter(v => !vids.includes(v))].slice(0, 8);
+  save('splitTint', S.splitTint); save('splitW', S.splitW); save('base', S.base); save('cmp', S.cmp);
+  S.sel = null;
+  await viewRead();
+  $$('#verses .vpane .pb').forEach((pb, k) => { const t = tops.get(vids[k]); if (t != null) { pb._exp = t; pb.scrollTop = t; } });
+}
+document.addEventListener('pointerdown', e => {
+  AR.eat = false;
+  if (e.button || S.view !== 'read' || !S.split) return;
+  const g = $('#verses.panes'); if (!g) return;
+  const pane = e.target.closest && e.target.closest('#verses.panes .vpane');
+  if (AR.on) {
+    if (e.target.closest('.arbar')) return;
+    if (!pane) return arEnd();   // 칸 밖을 누르면 끝
+    e.preventDefault(); arStart(pane, e); return;
+  }
+  if (!pane || !e.target.closest('.ph') || e.target.closest('.tsw, [data-padd], [data-pdel]')) return;
+  arCancelHold();
+  const h = AR.hold = { pane, x: e.clientX, y: e.clientY, id: e.pointerId };
+  pane.classList.add('holding');
+  h.t = setTimeout(() => {
+    if (AR.hold !== h) return; arCancelHold(); AR.eat = true;   // 손을 떼면 오는 누르기(역본 고르기)는 먹는다
+    arEnter(); arStart(pane, { clientX: h.x, clientY: h.y, pointerId: h.id }); arLift();   // 휴대폰처럼 누른 채로 바로 끌 수 있다
+    pane.style.translate = '0 -4px';
+  }, AR_HOLD);
+});
+document.addEventListener('pointermove', e => {
+  if (AR.hold && e.pointerId === AR.hold.id && Math.hypot(e.clientX - AR.hold.x, e.clientY - AR.hold.y) > 8) arCancelHold();
+  if (AR.drag) arMove(e);
+});
+document.addEventListener('pointerup', e => { if (AR.hold && e.pointerId === AR.hold.id) arCancelHold(); arDrop(e); });
+document.addEventListener('pointercancel', e => { arCancelHold(); arDrop(e); });
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('[data-ardone]')) { e.stopPropagation(); return arEnd(); }
+  if (AR.eat || (AR.on && e.target.closest && e.target.closest('#verses.panes .vpane'))) { AR.eat = false; e.stopPropagation(); e.preventDefault(); }
+}, true);
+document.addEventListener('contextmenu', e => { if (AR.on || AR.hold) e.preventDefault(); }, true);
+/* 흔들리는 동안 키보드: ←→ 지금 칸을 한 칸씩 옮김, Esc·Enter 끝 */
+window.addEventListener('keydown', e => {
+  if (!AR.on) return;
+  if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); return arEnd(); }
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const p = document.activeElement && document.activeElement.closest && document.activeElement.closest('#verses.panes .vpane'); if (!p) return;
+  e.preventDefault(); e.stopPropagation();
+  const ps = $$('#verses.panes .vpane'), i = ps.indexOf(p), j = i + (e.key === 'ArrowLeft' ? -1 : 1); if (j < 0 || j >= ps.length) return;
+  const o = ps.map((_, k) => k); o.splice(i, 1); o.splice(j, 0, i);
+  arCommit(o).then(() => { const b = $$('#verses.panes .vpane')[j]; if (b) $('.shb', b).focus(); });
+}, true);
 function redraw(v) {
   if (S.split) return mark();   // 분할 보기에는 절마다 붙는 것이 없다
   const el = $('#v' + v); if (el) { el.outerHTML = verseHtml(v); mark(); }
@@ -721,7 +869,7 @@ function setCur(v) {
     paintCur();
   }
   if (pin) { const d = pin.getBoundingClientRect().top - y0; if (Math.abs(d) > 1) $('#scroll').scrollTop += d; }
-  save('ref', [S.b, S.c, v]); if ((S.tab === 'comm' || S.tab === 'xref') && sideShown()) side();
+  save('ref', [S.b, S.c, v]); if (S.tab === 'comm' || S.tab === 'xref') side();   // 접혀 있으면 side()가 '펼 때 그릴 것'으로만 적어 둔다
 }
 const keyOf = e => { const s = e.closest('.pv'); if (s) return [e.dataset.c, 'p' + s.dataset.v, s.dataset.col, $$('[data-c]', s).indexOf(e)].join('|');
   return [e.dataset.c, e.closest('.verse').id, e.className.split(' ')[0], e.dataset.i || $$('[data-c]', e.closest('p') || e.parentNode).indexOf(e), (e.closest('p') || e.parentNode).className, $$('p', e.closest('.vbody') || document.body).indexOf(e.closest('p'))].join('|'); };
@@ -753,6 +901,8 @@ function clean(html) {
 }
 let SJ = 0;   // 오른쪽 칸을 그린 차례(늦게 온 결과가 새 화면을 덮지 않게)
 async function side() {
+  if (sideFolded()) { SIDE_STALE = true; return; }   // 접힌 칸은 그리지 않는다(고른 낱말·절은 S에 남아 펼 때 그린다)
+  SIDE_STALE = false;
   const el = $('#side'), dict = S.view === 'dict', job = ++SJ;
   if (S.tab === 'xref' && !T.xref) S.tab = 'word';
   sheetLabel();
@@ -764,9 +914,10 @@ async function side() {
     const comms = T.versions.filter(x => x.kind === 'commentary'), v = S.cur || S.v || 1;
     const chips = `<div class="langsw">${comms.map(x => `<button class="chip" data-comm="${x.vid}" aria-pressed="${x.vid === S.comm}">${esc(x.name)}</button>`).join('')}${T.grand ? `<button class="chip" data-comm="grand" aria-pressed="${S.comm === 'grand'}">그랜드 종합</button>` : ''}</div>`;
     $('.app').classList.toggle('grand', S.comm === 'grand');
-    if (S.comm === 'grand') return sideGrand(el, tabs, chips, v);
+    if (S.comm === 'grand') return sideGrand(el, tabs, chips, v, job);
     if (!comms.length) { el.innerHTML = tabs + '<div class="pane"><p class="empty">주석 데이터가 없습니다.</p></div>'; return; }
     const r = await q('select t from verses where vid=? and b=? and c=? and v=?', [S.comm, S.b, S.c, v]);
+    if (job !== SJ) return;   // 그 사이에 다른 절이나 다른 주석을 골랐다
     el.innerHTML = tabs + `<div class="pane">${chips}
       <h3 style="margin-top:6px">${refStr(S.b, S.c, v)}</h3>
       ${r.length && r[0][0] ? `<div class="body">${clean(r[0][0])}</div>` : '<p class="empty" style="margin-top:12vh">이 절에는 주석이 없습니다.<br>다른 절을 눌러 보세요.</p>'}</div>`;
@@ -927,50 +1078,191 @@ document.addEventListener('copy', e => {
   e.preventDefault(); e.clipboardData.setData('text/plain', t);
 });
 
-/* ---------- 그랜드 종합 주석: 원본 쪽을 그대로 보여 준다 ---------- */
-const G = { p: 0, max: 0, hit: null, wide: false, lib: null, job: 0, ref: '', zoom: 1 };   // zoom: 터치 화면에서 두 손가락으로 키운 배율
-async function sideGrand(el, tabs, chips, v) {
+/* ---------- 그랜드 종합 주석: 원본 쪽을 그대로 보여 준다 ----------
+   이어서 보기(기본): 쪽이 세로로 이어 붙고, 화면 가까이 온 쪽만 만들고 그린다. 한 쪽씩 넘기기(S.grandMode='page'): 쪽 하나만 둔다.
+   #gwrap > .gpg[data-p] > canvas (+ 찾은 절이 있는 쪽에 i#gmark). 쪽 높이는 aspect-ratio로 그리기 전에도 자리를 차지한다. */
+const G = { p: 0, max: 0, hit: null, hp: 0, wide: false, lib: null, job: 0, ref: '', zoom: 1,   // p: 지금 보는 쪽, hp: 찾은 절이 있는 쪽, zoom: 확대 배율(1~4, PC·터치 공용)
+  lo: 0, hi: 0, ar: {}, ar0: 1.43, cw: 0, mode: '', head: '', jt: null, busy: false, pt: 0, raf: 0, ro: null, rt: 0, on: false,
+  cap: TOUCH ? 32e6 : 64e6 };   // cap: 한꺼번에 살아 있는 그림 점 수 상한(휴대폰 메모리)
+const gScroll = () => S.grandMode !== 'page';
+const gPgs = () => { const w = $('#gwrap'); return w ? [...w.children] : []; };
+const gPg = p => $(`#gwrap > .gpg[data-p="${p}"]`);
+const gW = () => Math.round($('#gwrap').clientWidth * (G.zoom || 1));
+const gTop = pg => { const s = $('#side'); return pg.getBoundingClientRect().top - s.getBoundingClientRect().top + s.scrollTop; };   // #side 안에서 쪽의 윗자리
+function gNew(p) {   // 쪽 자리 하나(그림은 아직 비어 있다)
+  const pg = document.createElement('div'); pg.className = 'gpg'; pg.dataset.p = p;
+  pg.style.width = gW() + 'px'; pg.style.aspectRatio = `1 / ${G.ar[p] || G.ar0}`;
+  pg.innerHTML = '<canvas width="0" height="0"></canvas>'; if (p === G.hp) gMark(pg);
+  return pg;
+}
+function gMark(pg) {   // 찾은 절 표시를 그 절이 있는 쪽 안에 둔다
+  const old = $('#gmark'); if (old) old.remove();
+  pg = pg || gPg(G.hp); if (!pg || !G.hit || G.hit.yf == null) return;
+  const mk = document.createElement('i'); mk.id = 'gmark';
+  mk.style.top = `calc(${G.hit.yf * 100}% - 4px)`; mk.style.left = `max(0px, calc(${G.hit.xf * 100}% - 14px))`;
+  pg.append(mk);
+}
+function gFree(pg) { const cv = pg.querySelector('canvas'); if (cv) cv.width = cv.height = 0; pg._w = 0; }   // 그림을 비워 메모리를 돌려준다
+/* 화면 위쪽 1/3 지점을 붙잡고 fn을 한 뒤 그 자리로 되돌린다(위에 쪽을 붙이거나 크기가 바뀌어도 보던 자리가 튀지 않게) */
+function gHold(fn) {
+  const s = $('#side'), line = s.clientHeight / 3, y = s.scrollTop + line, pgs = gPgs(); let a = null;
+  for (const pg of pgs) { const t = gTop(pg), h = pg.offsetHeight; if (y < t + h) { a = y < t ? { pg, d: y - t } : { pg, f: (y - t) / h }; break; } }
+  if (!a && pgs.length) { const pg = pgs[pgs.length - 1]; a = { pg, d: y - gTop(pg) }; }
+  const jt = G.jt != null && Math.abs(s.scrollTop - G.jt) < 1;
+  fn();
+  if (a && a.pg.isConnected) { const t = gTop(a.pg); s.scrollTop = (a.f != null ? t + a.f * a.pg.offsetHeight : t + a.d) - line; }
+  if (jt) G.jt = s.scrollTop;
+}
+function gSize() {   // 쪽 폭 = #gwrap 폭 × 배율. 바뀌었으면 true
+  const w = gW(), pgs = gPgs(), ch = pgs.some(pg => pg.style.width !== w + 'px');
+  G.cw = $('#gwrap').clientWidth; pgs.forEach(pg => pg.style.width = w + 'px'); return ch;
+}
+function gBuild(p) {   // p 쪽(이어서 보기면 그 이웃까지)으로 쪽 자리를 새로 만든다
+  clearTimeout(GZ.t); GZ.live = false; GZ.a = null;
+  G.job++; G.lo = gScroll() ? Math.max(1, p - 1) : p; G.hi = gScroll() ? Math.min(G.max, p + 1) : p;
+  const w = $('#gwrap'); w.textContent = ''; G.cw = w.clientWidth;
+  for (let i = G.lo; i <= G.hi; i++) w.append(gNew(i));
+}
+function gJump(top) {   // 찾은 절 자리(없거나 top이면 쪽 머리)로 곧장 간다
+  const s = $('#side'), pg = gPg(G.p); if (!pg) return;
+  const bar = $('.gbar'), off = bar ? (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight + 4 : 0;   // 붙어 있는 쪽 머리 띠 밑
+  if (!top && G.hit && G.hit.yf != null && G.p === G.hp) {
+    s.scrollTop = Math.max(0, gTop(pg) + G.hit.yf * pg.offsetHeight - Math.max(s.clientHeight * 0.3, off + 24));   // 판이 닫혀 낮을 때도 머리 띠에 가리지 않게
+    const w = $('#gwrap'), x = G.hit.xf * pg.offsetWidth; if (x < w.scrollLeft + 14 || x > w.scrollLeft + w.clientWidth * 0.6) w.scrollLeft = x - 24;   // 크게 보는 중이면 가로로도 그 절이 보이게
+  }
+  else s.scrollTop = gScroll() ? Math.max(0, gTop(pg) - off) : 0;
+  G.jt = s.scrollTop;
+}
+function gGo(p) {   // 이어서 보기의 앞·뒤 쪽 단추: 그 쪽 머리로 스크롤
+  p = Math.max(1, Math.min(G.max, p)); if (!$('#gwrap')) return;
+  if (!gPg(p)) gBuild(p);
+  G.p = p; gJump(true); G.jt = null; gUpdate();
+}
+function gVis(pgs) {   // 화면에 걸친 쪽들의 번호 범위(차례)
+  const s = $('#side'), a = s.scrollTop, b = a + s.clientHeight; let i0 = -1, i1 = -1;
+  pgs.forEach((pg, i) => { const t = gTop(pg); if (t < b && t + pg.offsetHeight > a) { if (i0 < 0) i0 = i; i1 = i; } });
+  return [i0, i1];
+}
+const gLive = () => gPgs().reduce((n, pg) => { const cv = pg.querySelector('canvas'); return n + (cv ? cv.width * cv.height : 0); }, 0);
+function gExtend() {   // 끝에 가까워지면 위·아래로 쪽 자리를 더 붙이고, 너무 멀어진 쪽은 뗀다
+  const s = $('#side'), w = $('#gwrap'), vh = s.clientHeight || 800;
+  for (let n = 0; n < 8 && G.hi < G.max; n++) { const l = w.lastElementChild; if (gTop(l) + l.offsetHeight - (s.scrollTop + vh) > vh * 1.5) break; w.append(gNew(++G.hi)); }
+  for (let n = 0; n < 8 && G.lo > 1; n++) { const f = w.firstElementChild; if (s.scrollTop - gTop(f) > vh * 1.5) break; gHold(() => w.prepend(gNew(--G.lo))); }
+  while (w.children.length > 24) {
+    const f = w.firstElementChild, l = w.lastElementChild, y = s.scrollTop + vh / 3;
+    if (y - gTop(f) > gTop(l) + l.offsetHeight - y) gHold(() => { gFree(f); f.remove(); G.lo++; }); else { gFree(l); l.remove(); G.hi--; }
+  }
+}
+function gWhere() {   // 지금 보는 쪽(화면 위쪽 1/3 지점에 걸친 쪽)과 절 안내
+  const s = $('#side'), y = s.scrollTop + s.clientHeight / 3, el = $('#gwhere'); if (!el) return;
+  if (gScroll()) for (const pg of gPgs()) if (gTop(pg) + pg.offsetHeight > y) { G.p = +pg.dataset.p; break; }
+  const h = G.hit && G.p === G.hp ? G.hit : null;
+  el.textContent = `${G.p.toLocaleString()} / ${G.max.toLocaleString()}쪽` + (h ? (h.exact ? ` · ${refStr(S.b, S.c, S.cur || S.v || 1)}` : h.v ? ` · ${refStr(S.b, h.c, h.v)}부터` : ` · ${T.bk[S.b].name} ${h.c}장 첫 쪽`) : '');
+}
+function gEvict() {   // 보이는 쪽과 바로 이웃만 그림을 남기고, 점 수가 상한을 넘으면 먼 이웃부터 비운다
+  const pgs = gPgs(), [a, b] = gVis(pgs); if (a < 0) return;
+  pgs.forEach((pg, i) => { if ((i < a - 1 || i > b + 1) && pg._w) gFree(pg); });
+  if (gLive() > G.cap) [pgs[a - 1], pgs[b + 1]].forEach(pg => { if (pg && pg._w && gLive() > G.cap) gFree(pg); });
+}
+function gNext() {   // 다음에 그릴 쪽: 보이는 쪽(1/3 지점에 가까운 차례) → 바로 이웃(점 수에 여유가 있을 때)
+  if (GZ.live) return null;   // 배율을 바꾸는 중에는 폭만 따라가고, 멎으면 한 번에 그린다
+  const pgs = gPgs(), [a, b] = gVis(pgs); if (a < 0) return null;
+  const w = gW(), s = $('#side'), y = s.scrollTop + s.clientHeight / 3, dist = pg => Math.abs(gTop(pg) + pg.offsetHeight / 2 - y);
+  for (const pg of pgs.slice(a, b + 1).sort((x, z) => dist(x) - dist(z))) if (!pg._err && pg._w !== w) return pg;
+  if (gLive() > G.cap * 0.6) return null;
+  for (const pg of [pgs[b + 1], pgs[a - 1]]) if (pg && !pg._err && pg._w !== w) return pg;
+  return null;
+}
+async function gPump() {   // 한 번에 한 쪽씩 차례로 그린다(빠르게 넘기면 지나간 쪽은 건너뛴다)
+  if (G.busy) return; G.busy = true;
+  try { for (let pg, n = 0; n < 40 && (pg = gNext()); n++) await gDraw(pg); } finally { G.busy = false; }
+  gEvict();
+}
+async function gDraw(pg) {
+  const job = G.job, p = +pg.dataset.p, w = gW();
+  const waitT = setTimeout(() => pg.classList.add('is-wait'), 150);   // 쪽 그림을 그리는 동안 점
+  try {
+    if (!G.lib) { await import('./vendor/poly.mjs'); G.lib = await import('./vendor/pdf.min.mjs'); G.lib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.entry.mjs'; }
+    const buf = TAURI ? await TAURI.invoke('blob', { sql: 'select pdf from g.pages where p=?', params: [p] }) : await (await fetch('/blob?p=' + p)).arrayBuffer();
+    const doc = await G.lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, page = await doc.getPage(1);   // eval 없이(곧 걸 CSP 대비)
+    if (job !== G.job || !pg.isConnected) return doc.destroy();   // 그사이 다른 쪽으로 옮겨 갔으면 버린다
+    const v0 = page.getViewport({ scale: 1 }), ar = v0.height / v0.width;
+    const k = Math.min(w * Math.min(2, window.devicePixelRatio || 1) * 1.5 / v0.width, Math.sqrt(16e6 / (v0.width * v0.height)));   // 크게 확대해도 그림 한 장이 1,600만 점을 넘지 않게(휴대폰 메모리)
+    const vp = page.getViewport({ scale: k }), cv = document.createElement('canvas');
+    cv.width = vp.width; cv.height = vp.height;
+    await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; doc.destroy();
+    if (job !== G.job || !pg.isConnected) { cv.width = cv.height = 0; return; }
+    const old = pg.querySelector('canvas'); pg.replaceChild(cv, old); old.width = old.height = 0; pg._w = w;   // 다 그린 뒤 바꿔 끼워 깜박이지 않게
+    if (Math.abs(ar - (G.ar[p] || G.ar0)) > 1e-4) {   // 실제 쪽 비율로 높이를 고친다
+      const s = $('#side'), re = p === G.hp && G.jt != null && Math.abs(s.scrollTop - G.jt) < 1;
+      G.ar[p] = G.ar0 = ar;
+      if (re) { pg.style.aspectRatio = `1 / ${ar}`; gJump(); } else gHold(() => pg.style.aspectRatio = `1 / ${ar}`);
+    } else G.ar[p] = ar;
+    if (p === G.hp) G.jt = null;
+  } catch (e) { pg._err = 1; pg.insertAdjacentHTML('beforeend', `<p class="empty gerr">이 쪽을 열지 못했습니다.<br>${esc(e.message || e)}</p>`); }
+  finally { clearTimeout(waitT); pg.classList.remove('is-wait'); }
+}
+function gUpdate() {   // 스크롤할 때마다: 쪽 자리 붙이기, 쪽 번호, 그리기 예약
+  const w = $('#gwrap'); if (!w || !w.clientWidth) return;   // 접혀서 보이지 않는 동안은 그대로 둔다
+  if (gScroll()) gExtend();
+  gWhere(); gEvict();
+  clearTimeout(G.pt); G.pt = setTimeout(gPump, 60);
+}
+function gWatch(w) {   // 칸 너비가 바뀌면(넓게 보기, 칸 끌기, 창 크기) 보던 자리를 지키며 다시 그린다
+  if (!G.on) { G.on = true; $('#side').addEventListener('scroll', () => { if (!G.raf) G.raf = requestAnimationFrame(() => { G.raf = 0; gUpdate(); }); }, { passive: true }); }
+  if (G.ro) G.ro.disconnect();
+  if (!window.ResizeObserver) return;
+  G.ro = new ResizeObserver(() => { clearTimeout(G.rt); G.rt = setTimeout(() => { if (w.isConnected && w.clientWidth && Math.abs(w.clientWidth - G.cw) > 1) drawGrand(true); }, 150); });
+  G.ro.observe(w);
+}
+async function sideGrand(el, tabs, chips, v, job) {
   if (!G.max) G.max = (await q('select max(p) from g.pages'))[0][0];
-  const ref = [S.b, S.c, v].join(',');
+  const ref = [S.b, S.c, v].join(','), mode = gScroll() ? 'scroll' : 'page', head = tabs + chips; let moved = false;
   if (G.ref !== ref || !G.p) {   // 절이 바뀌면 그 절을 다루는 쪽으로
-    G.ref = ref; G.hit = null;
     let r = [];
     try { r = await q('select p,xf,yf,c,v from g.gidx where b=? and (c<? or (c=? and v<=?)) order by c desc, v desc, p limit 1', [S.b, S.c, S.c, v]);
       if (!r.length) r = await q('select p,xf,yf,c,v from g.gidx where b=? order by c,v limit 1', [S.b]); } catch (e) {}
-    if (r.length) { G.p = r[0][0]; G.hit = { xf: r[0][1], yf: r[0][2], exact: r[0][3] === S.c && r[0][4] === v, c: r[0][3], v: r[0][4] }; }
+    if (job !== SJ) return;   // 그 사이에 다른 절을 골랐다(늦게 온 자리로 덮지 않는다)
+    G.ref = ref; G.hit = null; G.hp = 0; moved = true;
+    if (r.length) { G.p = G.hp = r[0][0]; G.hit = { xf: r[0][1], yf: r[0][2], exact: r[0][3] === S.c && r[0][4] === v, c: r[0][3], v: r[0][4] }; }
     else if (!G.p) G.p = 1;
   }
+  if (job !== SJ) return;
+  const w = $('#gwrap');
+  if (w && el.contains(w) && w.firstElementChild && G.head === head && G.mode === mode && G.p >= G.lo && G.p <= G.hi) {   // 이미 만든 쪽 안이면 다시 만들지 않고 그 자리로만
+    if (moved) { gSize(); gMark(); gJump(); gUpdate(); }
+    return;
+  }
+  G.head = head; G.mode = mode;
   el.innerHTML = tabs + `<div class="pane gpane">${chips}
     <div class="gbar"><button class="icon" data-gp="-1" title="앞 쪽"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
       <span id="gwhere"></span><button class="icon" data-gp="1" title="뒤 쪽"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-      <span class="spacer"></span><button class="btn soft gfit" data-gfit hidden>폭 맞춤</button><button class="btn soft" data-gwide>${G.wide ? '좁게 보기' : '넓게 보기'}</button></div>
-    ${TOUCH ? '<p class="tip gtip">두 손가락으로 벌리면 크게 볼 수 있습니다.</p>' : ''}<div class="gwrap" id="gwrap"><canvas id="gcanvas"></canvas><i id="gmark" hidden></i></div></div>`;
+      <span class="spacer"></span><button class="btn soft gfit" data-gfit hidden title="원래 크기로(두 번 눌러도 됩니다)">원래 크기</button><button class="btn soft" data-gwide>${G.wide ? '좁게 보기' : '넓게 보기'}</button></div>
+    ${TOUCH ? `<p class="tip gtip">${gTip()}</p>` : ''}<div class="gwrap" id="gwrap"></div></div>`;
   if (sheetMode() && SH.n === 1) sheetSet(2);   // 휴대폰·탭 세로: 쪽 그림은 판을 크게 올려 본다
-  pzWire($('#gwrap'));
+  pzWire($('#gwrap')); gWatch($('#gwrap'));
   drawGrand();
 }
-/* keep: 손가락 확대 뒤 다시 그릴 때는 보던 자리(넘긴 위치)를 그대로 둔다 */
-async function drawGrand(keep) {
-  const job = ++G.job, wrap = $('#gwrap'), cv = $('#gcanvas'); if (!cv) return;
-  $('#gwhere').textContent = `${G.p.toLocaleString()} / ${G.max.toLocaleString()}쪽` + (G.hit ? (G.hit.exact ? ` · ${refStr(S.b, S.c, S.cur || S.v || 1)}` : G.hit.v ? ` · ${refStr(S.b, G.hit.c, G.hit.v)}부터` : ` · ${T.bk[S.b].name} ${G.hit.c}장 첫 쪽`) : '');
+/* 터치 화면의 쪽 그림 위 안내 한 줄(보기 방식에 맞춰) */
+const gTip = () => S.grandMode === 'page' ? '두 손가락으로 벌리면 크게 볼 수 있습니다.' : '두 손가락으로 벌리면 크게, 위로 밀면 다음 쪽이 이어집니다.';
+/* 보기 방식(이어서 보기 scroll | 한 쪽씩 page)을 바꾼다. 기본값은 저장하지 않고 지운다(null).
+   주석이 열려 있으면 곧바로 다시 그린다 — 절이 그대로면 sideGrand가 G.p(보던 쪽)를 지킨다 */
+function grandModeSet(m) {
+  m = m === 'page' ? 'page' : 'scroll'; if (S.grandMode === m) return;
+  S.grandMode = m; save('grandMode', m === 'page' ? 'page' : null);
+  if ($('#gwrap')) side();
+}
+/* keep: 보던 자리를 지키며 지금 배율·칸 너비로 다시 선명하게 그린다. 없으면 G.p 쪽으로 새로 만들어 찾은 절(없으면 쪽 머리)로 간다 */
+function drawGrand(keep) {
+  const w = $('#gwrap'); if (!w || !w.clientWidth) return;
   $('[data-gwide]').textContent = G.wide ? '좁게 보기' : '넓게 보기';
-  const zoom = TOUCH ? G.zoom || 1 : 1; $('[data-gfit]').hidden = zoom <= 1;
-  const waitT = setTimeout(() => { if (job === G.job) wrap.classList.add('is-wait'); }, 150);   // 쪽 그림을 그리는 동안 점
-  try {
-    if (!G.lib) { await import('./vendor/poly.mjs'); G.lib = await import('./vendor/pdf.min.mjs'); G.lib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.entry.mjs'; }
-    const buf = TAURI ? await TAURI.invoke('blob', { sql: 'select pdf from g.pages where p=?', params: [G.p] }) : await (await fetch('/blob?p=' + G.p)).arrayBuffer();
-    const doc = await G.lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, page = await doc.getPage(1);   // eval 없이(곧 걸 CSP 대비)
-    if (job !== G.job) return doc.destroy();
-    const css = wrap.clientWidth * zoom, v0 = page.getViewport({ scale: 1 });
-    const k = Math.min(css * Math.min(2, window.devicePixelRatio || 1) * 1.5 / v0.width, Math.sqrt(16e6 / (v0.width * v0.height)));   // 크게 확대해도 그림 한 장이 1,600만 점을 넘지 않게(휴대폰 메모리)
-    const vp = page.getViewport({ scale: k });
-    cv.width = vp.width; cv.height = vp.height; cv.style.width = css + 'px';
-    await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; doc.destroy();
-    clearTimeout(waitT); wrap.classList.remove('is-wait');
-    const mk = $('#gmark'), side = $('#side');
-    if (G.hit && G.hit.yf != null) { const h = css * vp.height / vp.width; mk.hidden = false; mk.style.top = (G.hit.yf * h - 4) + 'px'; mk.style.left = Math.max(0, G.hit.xf * css - 14) + 'px';
-      if (!keep) side.scrollTop = Math.max(0, wrap.offsetTop + G.hit.yf * h - side.clientHeight * 0.3); } else { mk.hidden = true; if (!keep) side.scrollTop = 0; }
-  } catch (e) { clearTimeout(waitT); wrap.classList.remove('is-wait'); wrap.innerHTML = `<p class="empty" style="margin-top:12vh">이 쪽을 열지 못했습니다.<br>${esc(e.message || e)}</p>`; }
+  gZoomUi();
+  if (keep && w.firstElementChild) {
+    const fx = w.scrollWidth > w.clientWidth + 1 ? (w.scrollLeft + w.clientWidth / 2) / w.scrollWidth : 0.5; let ch = false;
+    gHold(() => ch = gSize());
+    if (ch) w.scrollLeft = fx * w.scrollWidth - w.clientWidth / 2;
+  } else { gBuild(G.p); gJump(); }
+  gUpdate();
 }
 
 /* ---------- 색인: 책과 장 고르기 ---------- */
@@ -1178,6 +1470,8 @@ function openSettings() {
       ${TOUCH || sheetMode() ? `<label>낱말을 눌렀을 때<small>휴대폰과 탭 세로 화면</small></label>${tog('tapOpen', '풀이 판 바로 열기', '아래 줄에 뜻만')}
       <p class="tip">"아래 줄에 뜻만"으로 두면 본문을 읽다가 낱말이 눌려도 화면을 가리지 않습니다. 아래 줄을 누르면 풀이 판이 열립니다.</p>` : ''}
       ${T.xref ? `<label>절 아래에 관주<small>지금 읽는 절의 관련 구절</small></label>${tog('xrefShow', '보이기', '감추기')}` : ''}
+      ${T.grand ? `<label>그랜드 주석 보기<small>주석의 쪽을 넘기는 방식</small></label>${seg('grandMode', [['scroll', '이어서 보기'], ['page', '한 쪽씩 넘기기']])}
+      <p class="tip">${S.grandMode === 'page' ? '한 쪽씩 넘기기: 화살표를 눌러 앞뒤 쪽으로 넘깁니다.' : `이어서 보기: ${TOUCH ? '밀어 올리면' : '아래로 내리면'} 다음 쪽이 이어서 나옵니다.`}</p>` : ''}
       ${qk ? `<label>어디서나 구절 넣기<small>다른 프로그램에서</small></label>${tog('quick', '켜기', '끄기')}
       <label>구절 넣기 단축키<small>여러 개 골라도 됩니다</small></label><div class="qkeys${S.quick ? '' : ' off'}" role="group" aria-label="구절 넣기 단축키">
         ${[...QK_PRESET, ...(S.quickCustom && !QK_PRESET.includes(S.quickCustom) ? [S.quickCustom] : [])].map(k => `<button data-qk="${k}" aria-pressed="${S.quickKeys.includes(k)}">${qkLabel(k)}</button>`).join('')}
@@ -1331,7 +1625,7 @@ function ovShow() {
   ov.hidden = false; lyOpen('ov', () => closeOverlay(true)); updPaint();
 }
 function closeOverlay(pop) { if (QK_REC) { QK_REC = false; window.removeEventListener('keydown', qkCatch, true); } $('#overlay').hidden = true; $('#overlay').innerHTML = ''; PK = null; if (!pop) lyClosed('ov'); updPaint(); }
-function openPicker() { PK = { typed: '', b: 0 }; drawPicker(); ovShow(); }
+function openPicker() { PK = { typed: '', b: 0 }; drawPicker(); ovShow(); const on = $('.pk .grid .on'); if (on) on.scrollIntoView({ block: 'nearest' }); }   // 지금 읽는 책이 보이게
 /* 책과 장 고르기. 휴대폰에서는 화면 전체 목록 + 아래쪽 초성 자판(토브성경처럼). 감싼 칸(pklist·pkkeys)은 PC 모양을 바꾸지 않는다. */
 function drawPicker() {
   const list = T.books.filter(x => choOf(x.name).startsWith(PK.typed));
@@ -1471,11 +1765,12 @@ async function toggleMark(v) {
 async function bmOpen() {
   const rows = await q('select id,b,c,v from u.bookmarks order by at desc');
   let p = $('#bmpop'); if (!p) { p = document.createElement('div'); p.id = 'bmpop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', '북마크 목록'); $('#bmwrap').append(p); }
-  p.innerHTML = `<div class="bmhead">북마크${rows.length ? `<span>${rows.length}절</span>` : ''}</div>` + (rows.length ? `<div class="bmlist">${rows.map(([id, b, c, v]) => `<div class="bmrow"><button data-go="${b},${c},${v}">${refStr(b, c, v)}</button><button class="bmx" data-bmdel="${id}" aria-label="${refStr(b, c, v)} 북마크 지우기" title="지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8 8 8M16 8l-8 8"/></svg></button></div>`).join('')}</div>
-    <div class="bmfoot">${holdHtml('data-bmclear title="북마크를 모두 지웁니다. 길게 눌러 주세요"', '모두 지우기')}</div>` : `<p class="bmnone">아직 담아 둔 절이 없습니다.<br>절 번호 아래의 ${IC_BM} 표를 누르면 여기에 모입니다.</p>`);
-  p.hidden = false; $('#bmtab').setAttribute('aria-expanded', 'true'); lyOpen('bm', () => bmHide(true));
+  p.innerHTML = `<div class="bmhead">북마크${rows.length ? `<span>${rows.length}절</span>` : ''}<button class="bmclose" data-bmclose aria-label="북마크 목록 닫기" title="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>` + (rows.length ? `<div class="bmlist">${rows.map(([id, b, c, v]) => `<div class="bmrow"><button data-go="${b},${c},${v}">${refStr(b, c, v)}</button><button class="bmx" data-bmdel="${id}" aria-label="${refStr(b, c, v)} 북마크 지우기" title="지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8 8 8M16 8l-8 8"/></svg></button></div>`).join('')}</div>
+    <div class="bmfoot">${holdHtml('data-bmclear title="북마크를 모두 지웁니다. 길게 눌러 주세요"', '모두 지우기')}</div>` : `<p class="bmnone">아직 담아 둔 절이 없습니다.<br>${S.split ? '[함께 읽기]에서 절' : '절'} 번호 아래의 ${IC_BM} 표를 누르면 여기에 모입니다.</p>`);
+  const was = !p.hidden && p.classList.contains('m-bm'), kb = document.activeElement === $('#bmtab'); p.hidden = false; p.classList.add('m-bm'); if (!was && kb) $('.bmclose', p).focus({ preventScroll: true });   // 표가 사라지니 초점은 닫기로
+  $('#bmtab').setAttribute('aria-expanded', 'true'); lyOpen('bm', () => bmHide(true));
 }
-function bmHide(pop) { const p = $('#bmpop'); if (!p || p.hidden) return; p.hidden = true; $('#bmtab').setAttribute('aria-expanded', 'false'); if (!pop) lyClosed('bm'); }
+function bmHide(pop) { const p = $('#bmpop'); if (!p || p.hidden) return; const back = p.contains(document.activeElement); p.hidden = true; if (back) $('#bmtab').focus({ preventScroll: true }); $('#bmtab').setAttribute('aria-expanded', 'false'); if (!pop) lyClosed('bm'); }
 
 /* ---------- 성경읽기표 ---------- */
 const RMAX = 6, RNAME = ['', '한 번', '두 번', '세 번', '네 번', '다섯 번', '여섯 번 이상'];
@@ -2164,15 +2459,16 @@ document.addEventListener('click', async e => {
   if ((x = el('[data-vpick]'))) return openVersions(x.dataset.vpick);
   if (el('[data-sheetclose]')) return sheetSet(0);
   if (el('[data-sheetsize], [data-sheetgrab]')) { if (Date.now() - SH.dragAt < 400) return; return sheetSet(SH.n === 1 ? 2 : 1); }   // 손잡이를 누름: 손잡이만 → 절반 → 크게 → 절반
-  if (el('[data-gfit]')) { G.zoom = 1; return drawGrand(); }
+  if (el('[data-gfit]')) return gZoom(1);
   if (el('[data-settings]')) return openSettings();
   if ((x = el('[data-back]'))) { if ($('#vsBox')) closeOverlay(); return histMove(+x.dataset.back); }
   if ((x = el('[data-cho]'))) { D.cho = x.dataset.cho; D.text = ''; $('#dq').value = ''; D.n = 150; $('#scroll').scrollTop = 0; return drawDict(); }
   if ((x = el('[data-dlang]'))) { D.lang = x.dataset.dlang; D.n = 150; $$('[data-dlang]').forEach(b => b.setAttribute('aria-pressed', b === x)); return drawDict(); }
   if (el('[data-dmore]')) { D.n += 300; return drawDict(); }
-  if ((x = el('[data-dcode]'))) { D.code = x.dataset.dcode; $$('.item.dic').forEach(b => b.classList.toggle('on', b === x)); sheetUp(x); return side(); }
+  if ((x = el('[data-dcode]'))) { D.code = x.dataset.dcode; $$('.item.dic').forEach(b => b.classList.toggle('on', b === x)); sheetUp(x); sideFold(false, 1); return side(); }   // 사전에서 낱말을 고르면 접힌 칸도 편다
   if ((x = el('.rail button'))) return show(x.dataset.view);
   if (!el('#bmpop, #bmtab, .btn.hold')) bmHide();   // 북마크 목록: 밖을 누르면 닫힌다
+  if (el('[data-bmclose]')) return bmHide();
   if (el('#bmtab')) return $('#bmpop') && !$('#bmpop').hidden ? bmHide() : bmOpen();
   if ((x = el('[data-bmdel]'))) { const [b, c, v] = x.previousElementSibling.dataset.go.split(',').map(Number); await q('delete from u.bookmarks where id=?', [+x.dataset.bmdel]);
     if (CH && CH.b === b && CH.c === c && S.view === 'read') { CH.marks.delete(v); redraw(v); } return bmOpen(); }
@@ -2213,15 +2509,12 @@ document.addEventListener('click', async e => {
     else S.cmp = S.cmp.filter(i => i !== +k);
     save('cmp', S.cmp); S.sel = null; const t = splitSeen(); S.cur = S.v = t; return viewRead();
   }
-  if ((x = el('[data-sidefold]'))) {
+  if ((x = el('[data-sidefold]'))) {   // 분할 보기 막대의 '풀이 칸 접기·펴기'
     if ($('#vsBox')) closeOverlay();
-    const pb = $('#verses .pb'), at = pb && paneAt(pb);
-    S.splitSide = !S.splitSide; save('splitSide', S.splitSide);
-    $('.app').classList.toggle('fold', !S.splitSide); x.outerHTML = foldBtnHtml();
-    if (S.splitSide) side();
-    if (at) requestAnimationFrame(() => splitTo(...at));   // 칸 너비가 바뀌어도 보던 절 그대로
-    return;
+    return sideFold(!sideFolded());
   }
+  if (el('#sfoldbtn')) { sideFold(true); return $('#unfold').focus({ preventScroll: true }); }   // 칸 맨 위 접기: 초점은 펴기 손잡이로
+  if (el('#unfold')) { sideFold(false); return $('#sfoldbtn').focus({ preventScroll: true }); }
   if ((x = el('[data-sync]'))) {
     S.splitSync = !S.splitSync; save('splitSync', S.splitSync); x.setAttribute('aria-pressed', S.splitSync);
     const pb = $('#verses .pb'), at = pb && paneAt(pb); if (S.splitSync && at) splitTo(...at); return;
@@ -2230,7 +2523,7 @@ document.addEventListener('click', async e => {
   if ((x = el('[data-mode]'))) {
     const m = x.dataset.mode; if ($('#vsBox')) closeOverlay();
     if (S.split && m !== 'split') { const t = splitSeen(); if (t) { S.cur = S.v = t; save('ref', [S.b, S.c, t]); } }   // 분할 보기에서 보던 절로
-    S.split = m === 'split'; save('split', S.split);
+    S.split = m === 'split'; save('split2', S.split);
     if (m !== 'split') { S.study = m === 'study'; save('study', S.study); }
     await viewRead(); if (S.split) return;
     const c = $('#v' + S.cur); if (c && S.cur > 1) c.scrollIntoView({ block: 'center' }); return;
@@ -2253,9 +2546,11 @@ document.addEventListener('click', async e => {
     return openSettings();
   }
   if ((x = el('[data-fs]'))) { const pb = $('#verses .pb'), at = pb && paneAt(pb); S.fs = Math.max(14, Math.min(30, S.fs + +x.dataset.fs * 1.5)); applyLook(); save('fs', S.fs); if (at) splitTo(...at); if ($('#setBox')) openSettings(); if ($('#vsBox')) openViewSheet(); return; }
+  if ((x = el('[data-set]')) && x.dataset.set === 'grandMode') { grandModeSet(x.dataset.v); return setKeep(); }
   if ((x = el('[data-set]'))) { const k = x.dataset.set, v = k === 'theme' || k === 'font' ? x.dataset.v : +x.dataset.v; S[k] = v; applyLook(); save(k, v); return openSettings(); }
   if (el('[data-setreset]')) {
     const xs = S.xrefShow && S.cmpTag;
+    grandModeSet('scroll');
     Object.assign(S, { font: 'batang', cmpTag: true, vline: true, fs: 18.5, theme: 'system', sw: 500, lh: 1.95, os: 1, copyRef: true, tapOpen: false, xrefShow: true, quick: true, quickKeys: ['ctrl+13'], quickFmt: fmtFix() }); applyLook();
     for (const k of ['font', 'cmpTag', 'vline', 'fs', 'theme', 'sw', 'lh', 'os', 'copyRef', 'tapOpen', 'xrefShow', 'quick', 'quickKeys', 'quickFmt']) save(k, S[k]);
     quickSet(true); quickKeysSet(); if (!xs && S.view === 'read') { const y = $('#scroll').scrollTop; await viewRead(); $('#scroll').scrollTop = y; }
@@ -2268,8 +2563,8 @@ document.addEventListener('click', async e => {
   if ((x = el('[data-tab]'))) { S.tab = x.dataset.tab; return side(); }
   if ((x = el('[data-lex]'))) { S.lexLang = x.dataset.lex; save('lexLang', S.lexLang); return side(); }
   if ((x = el('[data-comm]'))) { S.comm = x.dataset.comm === 'grand' ? 'grand' : +x.dataset.comm; G.p = 0; return side(); }
-  if ((x = el('[data-gp]'))) { G.p = Math.max(1, Math.min(G.max, G.p + +x.dataset.gp)); G.hit = null; return drawGrand(); }
-  if (el('[data-gwide]')) { G.wide = !G.wide; $('.app').classList.toggle('gwide', G.wide); return drawGrand(); }
+  if ((x = el('[data-gp]'))) { if (gScroll()) return gGo(G.p + +x.dataset.gp); G.p = Math.max(1, Math.min(G.max, G.p + +x.dataset.gp)); G.hit = null; return drawGrand(); }
+  if (el('[data-gwide]')) { G.wide = !G.wide; $('.app').classList.toggle('gwide', G.wide); return drawGrand(true); }
   if ((x = el('[data-codesearch]'))) { S.search = { text: x.dataset.codesearch, vid: S.base, range: 'all' }; return show('search'); }
   if (el('#sgo')) return runSearch();
   if (el('[data-gcopy]')) { if (!GA) return; const t = GA.groups.filter(g => g.rows.length).map(g => { const body = g.rows.map(r => r[1]).join('\n'); return S.copyRef ? fmtAttach(body, fmtRef(g.b, g.label, GA.vid)) : body; }).join('\n\n');
@@ -2307,7 +2602,7 @@ document.addEventListener('click', async e => {
   if (S.split && !S.splitSide) return setCur(v);               // 분할 보기에서 풀이 칸이 접혀 있으면 조용히 지금 절만
   if (el('[data-bm]')) return toggleMark(v);
   if (el('[data-memo]')) { const r = await q('select id from u.notes where b=? and c=? and v=? order by up desc limit 1', [S.b, S.c, v]); return openNote(r[0] ? r[0][0] : 0, S.b, S.c, v); }
-  if (el('[data-xopen]')) { S.tab = 'xref'; sheetUp(); if (S.cur === v) side(); else setCur(v); return; }
+  if (el('[data-xopen]')) { S.tab = 'xref'; sheetUp(); sideFold(false, 1); if (S.cur === v) side(); else setCur(v); return; }
   if ((x = el('[data-act]'))) {
     const a = x.dataset.act;
     if (a === 'unsel') return clearCur();
@@ -2326,7 +2621,7 @@ document.addEventListener('click', async e => {
     if (a === 'mark') { await toggleMark(v); return popOn(v, 'mark'); }
     if (a === 'hl') { if (CH.hls.has(v)) { await q('delete from u.highlights where b=? and c=? and v=?', [S.b, S.c, v]); CH.hls.delete(v); } else { await q('insert or ignore into u.highlights(b,c,v) values(?,?,?)', [S.b, S.c, v]); CH.hls.add(v); } redraw(v); return popOn(v, 'hl'); }
     if (a === 'note') return openNote(0, S.b, S.c, v);
-    if (a === 'comm') { S.tab = 'comm'; sheetUp(); return side(); }
+    if (a === 'comm') { S.tab = 'comm'; sheetUp(); sideFold(false, 1); return side(); }   // '주석 보기'·관주 열기: 접힌 칸을 편다
     if (a === 'copy') return copyAsk([v], `${S.c}:${v}`, true);
   }
   if ((x = el('[data-num]'))) { if (!S.study) { S.open.has(v) ? S.open.delete(v) : S.open.add(v); } S.cur = S.cur === v ? v : S.cur; setCur(v); redraw(v); if (S.open.has(v) && !S.study) arrive($(`#v${v} .inter`)); return; }
@@ -2376,6 +2671,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (TP.el) return tpHide(true); if (XP.on) return xpHide(); if (!$('#overlay').hidden) return closeOverlay(); if ($('#bmpop') && !$('#bmpop').hidden) return bmHide(); if (S.sel) { S.sel = null; mark(); side(); } else if (S.view === 'read') clearCur(); return; }
   if ((e.ctrlKey || e.altKey || (MAC() && e.metaKey)) && !typing && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); return histMove(e.key === 'ArrowLeft' ? -1 : 1); }
   if ((e.ctrlKey || (MAC() && e.metaKey)) && e.key === ',') { e.preventDefault(); return openSettings(); }
+  if ((e.ctrlKey || (MAC() && e.metaKey)) && !e.altKey && !e.shiftKey && (e.code === 'Backslash' || e.key === '\\' || e.key === '₩') && $('#overlay').hidden) { if (S.view === 'read' || S.view === 'dict') { e.preventDefault(); const f = document.activeElement, on = !sideFolded(); sideFold(on); if (on && f && ($('#side').contains(f) || f.id === 'sfoldbtn')) $('#unfold').focus({ preventScroll: true }); if (!on && f && f.id === 'unfold') $('#sfoldbtn').focus({ preventScroll: true }); } return; }   // Ctrl+\ 오른쪽 칸 접기·펴기
   if (e.key === 'Enter' && e.target.id === 'goto') { const r = parseRef(e.target.value); if (r) { e.target.value = ''; e.target.blur(); go(...r); } else if (gatherRefs(e.target.value)) { S.search = { text: e.target.value.trim(), vid: S.base, range: 'all' }; show('search'); } else toast('성경절을 알아보지 못했습니다. 예: 창 5:3 또는 행 2:14, 36-47'); return; }
   if (e.key === 'Enter' && e.target.id === 'sq') return runSearch();
   if (PK && !PK.b && !e.ctrlKey && !e.altKey && !e.metaKey) { const k = QW[e.key.toLowerCase()] || ('ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.includes(e.key) ? e.key : null);
@@ -2472,7 +2768,8 @@ function sheetPeek(L, lemma, pron, gloss) {
 window.addEventListener('resize', () => {
   if (layout()) {   // 기기를 돌려 배치가 바뀜(탭 세로 ↔ 가로)
     if (sheetMode()) ROOT.dataset.sheet = SH.n; else { delete ROOT.dataset.sheet; if (SH.n) { SH.n = 0; lyClosed('sheet'); } }
-    if ($('#gcanvas')) drawGrand(true);
+    if ($('#gwrap .gpg')) drawGrand(true);
+    foldApply();   // 휴대폰·탭 세로(아래 판)에서는 접기가 없다
     if (S.view === 'dict' || S.view === 'read') side();
   }
   sheetPlace(); kbFix();
@@ -2482,8 +2779,8 @@ window.addEventListener('resize', () => {
 function openViewSheet() {
   const base = T.ver[S.base];
   $('#overlay').innerHTML = `<div class="dialog bs" id="vsBox" role="dialog" aria-label="보기"><h2>보기</h2>
-    <div class="sec">읽는 방식</div><div class="seg full"><button data-mode="read" aria-pressed="${!S.split && !S.study}">읽기</button><button data-mode="study" aria-pressed="${!S.split && S.study}">원어 펼쳐 보기</button><button data-mode="split" aria-pressed="${S.split}">분할 보기</button></div>
-    ${S.split ? `<div class="sec">분할 보기</div><div class="vsrow"><button class="chip" data-sync aria-pressed="${S.splitSync}">함께 넘기기</button>${foldBtnHtml()}</div>
+    <div class="sec">읽는 방식</div><div class="seg full">${modeBtns()}</div>
+    ${S.split ? `<div class="sec">역본 칸</div><div class="vsrow"><button class="chip" data-sync aria-pressed="${S.splitSync}">함께 넘기기</button>${foldBtnHtml()}</div>
       <p class="tip">칸은 옆으로 밀어 넘깁니다. 역본은 칸 머리의 이름을 눌러 바꿉니다.</p>`
     : `<div class="sec">역본</div><div class="vsrow"><button class="btn soft vsv" data-vpick="base"><small>기준 역본</small>${esc(base.name)}</button><button class="btn soft vsv" data-vpick="cmp"><small>대조 역본</small>${S.cmp.length}개</button></div>`}
     <div class="sec">본문 글자 크기</div><div class="step"><button data-fs="-1" aria-label="글자 작게">−</button><b>${S.fs}px</b><button data-fs="1" aria-label="글자 크게">+</button></div>
@@ -2543,27 +2840,91 @@ for (const ev of ['pointerup', 'pointercancel']) document.addEventListener(ev, (
    쪽 그림 칸에만 단다(문서 전체에 막지 않는 touchmove를 달면 모든 넘기기가 느려진다). */
 let PZ = null;
 const pzDist = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+const pzMid = ts => [(ts[0].clientX + ts[1].clientX) / 2, (ts[0].clientY + ts[1].clientY) / 2];
+/* 부분 확대(PC·터치 공용). GZ: live 배율을 바꾸는 중(이때는 새로 그리지 않는다), t 또렷하게 다시 그리기 타이머,
+   a 붙잡은 자리(쪽 안 비율), sl·st 그 자리를 맞춘 뒤의 넘긴 위치, mx·my 마지막 마우스 자리, drag 끌기 */
+const GZ = { live: false, t: 0, a: null, sl: -9, st: -9, mx: null, my: null, drag: null, dragAt: 0 };
+/* 원래 크기 단추와 손 모양 커서 */
+function gZoomUi() {
+  const z = G.zoom || 1, b = $('[data-gfit]'), w = $('#gwrap');
+  if (b) { b.hidden = z === 1; b.textContent = `원래 크기 · ${Math.round(z * 100)}%`; }
+  if (w) w.classList.toggle('zoomed', z > 1);
+}
+/* 화면 자리 (x, y)에 있는 쪽과 그 쪽 안의 비율 자리. 쪽 사이 틈이면 가까운 쪽 끝 + 남은 거리(틈은 커지지 않는다) */
+function gAnchor(x, y) {
+  let a = null, best = Infinity;
+  for (const pg of gPgs()) {
+    const r = pg.getBoundingClientRect(), d = y < r.top ? y - r.top : y > r.bottom ? y - r.bottom : 0;
+    if (Math.abs(d) < best) { best = Math.abs(d); a = { pg, x, y, d, fx: (x - r.left) / r.width, fy: (y - d - r.top) / r.height }; }
+  }
+  return a;
+}
+/* 배율을 1~4로 맞추고 (x, y) 화면 자리의 글자가 그대로 있게 넘긴 자리를 고친다. 폭만 먼저 바꾸고(흐려도 됨) 입력이 멎으면 또렷하게.
+   pin: 두 손가락으로 벌릴 때 처음 잡은 자리. 손가락이 옮겨 가면 그 자리도 따라 움직이고, 손을 뗀 뒤에 다시 그린다 */
+function gZoom(z, x, y, pin) {
+  const w = $('#gwrap'), s = $('#side'); if (!w || !w.firstElementChild) return;
+  z = Math.round(Math.max(1, Math.min(4, z)) * 100) / 100;
+  if (z === (G.zoom || 1) && !pin) return;
+  if (x == null) { const r = w.getBoundingClientRect(), t = s.getBoundingClientRect(); x = r.left + r.width / 2; y = (Math.max(r.top, t.top) + Math.min(r.bottom, t.bottom)) / 2; }   // 자리를 안 주면 보이는 부분의 가운데
+  let a = pin || GZ.a;
+  if (!pin && !(a && GZ.live && a.pg.isConnected && a.x === x && a.y === y && w.scrollLeft === GZ.sl && s.scrollTop === GZ.st)) a = gAnchor(x, y);   // 같은 자리에서 잇달아 굴리면 처음 잡은 자리를 그대로 써서 조금씩 밀리지 않게
+  if (!a || !a.pg.isConnected) return;
+  G.zoom = z; GZ.live = true; gSize(); gZoomUi();
+  const r = a.pg.getBoundingClientRect();
+  w.scrollLeft += r.left + a.fx * r.width - x; s.scrollTop += r.top + a.fy * r.height + a.d - y;
+  GZ.a = a; GZ.sl = w.scrollLeft; GZ.st = s.scrollTop;
+  clearTimeout(GZ.t); if (!pin) GZ.t = setTimeout(gZoomEnd, 180);
+}
+function gZoomEnd() { clearTimeout(GZ.t); if (!GZ.live) return; GZ.live = false; GZ.a = null; drawGrand(true); }
+/* 쪽 그림 칸에 단다: 두 손가락 벌리기, Ctrl+휠(트랙패드 벌리기 포함), 끌어 옮기기, 두 번 누르기 */
 function pzWire(w) {
-  if (!TOUCH || !w) return;
+  if (!w) return;
+  gZoomUi();
+  w.addEventListener('wheel', e => {
+    if (!e.ctrlKey && !(MAC() && e.metaKey)) return;   // 그냥 휠은 지금처럼 넘기기
+    e.preventDefault();   // 브라우저·WebView2 자체 확대 막기
+    const d = Math.max(-200, Math.min(200, e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1)));
+    gZoom((G.zoom || 1) * Math.exp(-d * 0.0025), e.clientX, e.clientY);   // 휠 한 칸(100) ≈ 1.28배, 트랙패드는 작은 값으로 잘게
+  }, { passive: false });
+  w.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { GZ.mx = e.clientX; GZ.my = e.clientY; } });
+  w.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || (G.zoom || 1) <= 1) return;
+    GZ.drag = { x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+  });
+  w.addEventListener('pointermove', e => {
+    const g = GZ.drag; if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.on) { if (Math.abs(dx) + Math.abs(dy) < 5) return; g.on = true; w.classList.add('gdrag'); w.setPointerCapture(g.id); }   // 조금도 안 끈 누름은 누름으로
+    e.preventDefault(); g.x = e.clientX; g.y = e.clientY; w.scrollLeft -= dx; $('#side').scrollTop -= dy;   // 끄는 사이 위에 쪽이 붙어도 튀지 않게 움직인 만큼만
+  });
+  const up = () => { const g = GZ.drag; GZ.drag = null; if (g && g.on) { GZ.dragAt = Date.now(); w.classList.remove('gdrag'); } };
+  w.addEventListener('pointerup', up); w.addEventListener('pointercancel', up);
+  w.addEventListener('click', e => { if (Date.now() - GZ.dragAt < 300) { e.stopPropagation(); e.preventDefault(); } }, true);   // 끌기를 마친 손은 누름이 아니다
+  w.addEventListener('dblclick', e => { if (e.target.closest('.gpg')) { e.preventDefault(); gZoom((G.zoom || 1) > 1 ? 1 : 2, e.clientX, e.clientY); } });
+  w.addEventListener('dragstart', e => e.preventDefault());
+  if (!TOUCH) return;
   w.addEventListener('touchstart', e => {
-    const cv = $('#gcanvas'); if (!cv || e.touches.length !== 2) return;
-    const r = cv.getBoundingClientRect(), mx = (e.touches[0].clientX + e.touches[1].clientX) / 2, my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-    PZ = { d: pzDist(e.touches), z: G.zoom || 1, w0: r.width, cx: mx - r.left, cy: my - r.top, sl: w.scrollLeft, st: $('#side').scrollTop, z1: G.zoom || 1 };
+    if (e.touches.length !== 2) return;
+    const m = pzMid(e.touches), a = gAnchor(...m); PZ = a && { d: pzDist(e.touches), z: G.zoom || 1, a };
   }, { passive: true });
   w.addEventListener('touchmove', e => {
     if (!PZ || e.touches.length !== 2) return;
     e.preventDefault();
-    const z = Math.max(1, Math.min(4, PZ.z * pzDist(e.touches) / PZ.d)), k = z / PZ.z; PZ.z1 = z;
-    $('#gcanvas').style.width = PZ.w0 * k + 'px';
-    w.scrollLeft = PZ.sl + PZ.cx * (k - 1); $('#side').scrollTop = PZ.st + PZ.cy * (k - 1);
+    gZoom(PZ.z * pzDist(e.touches) / PZ.d, ...pzMid(e.touches), PZ.a);   // 벌리는 동안 따라 커지고, 손가락이 옮겨 가면 함께 움직인다
   }, { passive: false });
   const end = e => {
     if (!PZ || e.touches.length) return;
-    const z = Math.round(PZ.z1 * 100) / 100; PZ = null;
-    if (z !== G.zoom) { G.zoom = z; drawGrand(true); }
+    PZ = null; gZoomEnd();   // 손을 떼면 또렷하게
   };
   w.addEventListener('touchend', end); w.addEventListener('touchcancel', end);
 }
+/* 마우스가 쪽 그림 위에 있을 때 Ctrl + +/-/0: 페이지 확대 대신 쪽 그림 확대 */
+document.addEventListener('keydown', e => {
+  const w = $('#gwrap'); if (!w || !(e.ctrlKey || (MAC() && e.metaKey)) || e.altKey || !w.matches(':hover') || !$('#overlay').hidden) return;
+  const k = e.key, z = G.zoom || 1, at = GZ.mx != null ? [GZ.mx, GZ.my] : [];
+  const nz = k === '+' || k === '=' ? z * 1.25 : k === '-' || k === '_' ? z / 1.25 : k === '0' ? 1 : 0; if (!nz) return;
+  e.preventDefault(); gZoom(nz, ...at);
+});
 
 /* ---------- 화면 자판: 올라오면 입력칸이 가리지 않게 ---------- */
 const KB = { max: {} };

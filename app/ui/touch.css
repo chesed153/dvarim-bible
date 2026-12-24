@@ -79,7 +79,7 @@ html[data-touch] .card{padding:14px 12px 12px}
 html[data-touch] .grip{width:28px;margin-left:-14px}
 html[data-touch] .grip::after,html[data-touch] .sdiv::after{left:12.5px}
 html[data-touch] .sdiv{width:28px}
-html[data-touch] .gwrap{overflow:auto;touch-action:pan-x pan-y}   /* 두 손가락 확대는 app.js 가 맡는다 */
+html[data-touch] .gwrap{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y}   /* 두 손가락 확대는 app.js 가 맡는다 */
 html[data-touch] :is(input,select,textarea){font-size:16px}
 html[data-touch] .field select{min-height:48px}
 html[data-touch] .dialog{max-height:min(84vh,calc(100dvh - 7vh - var(--kb,0px) - 16px))}
@@ -303,17 +303,18 @@ html[data-touch] .bm{width:34px;height:36px;margin-left:-6px}
 html[data-touch] .memo{width:34px;height:32px}
 html[data-touch] :is(.bm,.memo,.vtag,#bmtab,.bmx,.bmrow [data-go]):active{opacity:.6}
 html[data-touch] .vtag{padding:6px 12px;font-size:13.5px}
-html[data-lay=phone] #bmtab{width:20px;height:54px;top:12px;opacity:.94}
-html[data-lay=phone] #bmtab svg{width:14px;height:14px}
+html[data-lay=phone] #bmtab{width:16px;height:54px;top:12px;border-radius:0 8px 8px 0}   /* 글 왼쪽 여백(18px)보다 좁게: 장 제목·안내문을 가리지 않는다 */
+html[data-lay=phone] #bmtab svg{width:12px;height:12px}
 html[data-touch] #bmtab::after{content:"";position:absolute;inset:-8px -14px -8px 0}   /* 누르는 자리는 보이는 것보다 넓게 */
-html[data-lay=phone] #bmpop{top:12px}
+html[data-lay=phone] #bmpop{left:10px;top:10px}
+html[data-touch] .bmclose{width:44px;height:44px;margin:-6px -18px -6px auto}
 html[data-lay=phone] .nform textarea{min-height:24vh}
 
 /* ---- 1.3.7: 휴대폰 — 큰 북마크·수첩 아이콘, 절 이동 표와 둥근 단추 ---- */
 html[data-touch] :is(.bm,.memo) svg{width:26px;height:26px}
 html[data-touch] .bm{width:40px;height:42px;margin-left:-8px}
 html[data-touch] .memo{width:40px;height:36px}
-html[data-lay=phone] #vjtab:not([hidden]){display:grid;place-items:center;position:absolute;left:0;top:76px;width:20px;height:54px;border-radius:0 8px 8px 0;
+html[data-lay=phone] #vjtab:not([hidden]){display:grid;place-items:center;position:absolute;left:0;top:76px;width:16px;height:54px;border-radius:0 8px 8px 0;
   background:var(--surface);color:var(--sub);font-size:11.5px;font-weight:700;box-shadow:0 1px 4px var(--shade),0 0 0 1px var(--line);opacity:.94}
 html[data-lay=phone] #vjtab[aria-pressed=true]{background:var(--tint);color:var(--accent-ink)}
 html[data-lay=phone] #vjtab::after{content:"";position:absolute;inset:-8px -14px -8px 0}

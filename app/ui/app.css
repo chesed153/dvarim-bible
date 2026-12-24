@@ -1,5 +1,5 @@
 :root{
-  --bg:#F2F4F6; --surface:#FFFFFF; --ink:#191F28; --ink2:#333D4B; --sub2:#4E5968; --sub:#6B7684; --faint:#8B95A1;
+  --bg:#F2F4F6; --surface:#FFFFFF; --ink:#191F28; --ink2:#333D4B; --sub2:#4E5968; --sub:#566170; --faint:#667080; --icon:#8B95A1; --fill:#1F6FEB; --fill2:#1B64DA;
   --line:#E5E8EB; --accent:#3182F6; --accent-ink:#1B64DA; --tint:#E8F3FF; --hover:#F2F4F6; --hover2:#E9ECEF;
   --mark:#FFF3BF; --danger:#E5484D; --danger-bg:#FDECEC; --ok:#12B886; --shade:rgba(25,31,40,.12); --veil:rgba(25,31,40,.38); --same:#CFE2FF; --same-ink:#0B4DB5; --selbg:#BBD6FF;
   --psel:#A6C8FF; --t-sky:#EAF6FB; --t-white:#FFFFFF; --t-cream:#FBF7EC; --t-green:#EFF6EA; --t-pink:#FBF0F3; --t-lilac:#F3F1FB; --t-apricot:#FCF2EA; --t-gray:#F2F3F5;   /* 분할 보기 칸 바탕색 */
@@ -11,7 +11,7 @@
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#101216; --surface:#191C21; --ink:#ECEEF1; --ink2:#D3D7DD; --sub2:#B6BCC6; --sub:#9AA2AE; --faint:#7C8592;
+  --bg:#101216; --surface:#191C21; --ink:#ECEEF1; --ink2:#D3D7DD; --sub2:#B6BCC6; --sub:#9AA2AE; --faint:#8790A0; --icon:#7C8592; --fill:#2E72DE; --fill2:#3F80E6;
   --line:#2A2F37; --accent:#4C96FF; --accent-ink:#7FB4FF; --tint:#1B2B44; --hover:#22262D; --hover2:#2A2F37;
   --mark:#5C4A12; --danger:#FF6B6F; --danger-bg:#3A1D1F; --ok:#2BC79B; --shade:rgba(0,0,0,.4); --veil:rgba(0,0,0,.6); --same:#23487F; --same-ink:#DCEAFF; --selbg:#2E5794;
   --psel:#2E5794; --t-sky:#172932; --t-white:#191C21; --t-cream:#27241A; --t-green:#1B281E; --t-pink:#2B1D24; --t-lilac:#232032; --t-apricot:#2B2219; --t-gray:#24272D;
@@ -41,7 +41,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{cursor:col-resi
 .rail button{width:60px;padding:9px 0 7px;border-radius:12px;font-size:11.5px;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:4px}
 .rail button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.rail button:hover{color:var(--ink)}}
-.rail button[aria-current]{color:var(--accent);background:var(--tint);font-weight:600}
+.rail button[aria-current]{color:var(--accent-ink);background:var(--tint);font-weight:600}
 
 .main{display:flex;flex-direction:column;min-width:0;height:100vh}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 28px;background:var(--surface);border-bottom:1px solid var(--line);min-height:62px}
@@ -62,8 +62,8 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{cursor:col-resi
 .chip{padding:7px 12px;border-radius:999px;font-size:13.5px;color:var(--sub);border:1px solid var(--line);background:var(--surface);white-space:nowrap}
 @media (hover:hover){.chip:hover{border-color:var(--faint)}}
 .chip[aria-pressed=true]{color:var(--accent-ink);border-color:var(--accent);background:var(--tint);font-weight:600}
-.btn{padding:9px 16px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:14.5px}
-@media (hover:hover){.btn:hover{background:var(--accent-ink)}}
+.btn{padding:9px 16px;border-radius:10px;background:var(--fill);color:#fff;font-weight:600;font-size:14.5px}
+@media (hover:hover){.btn:hover{background:var(--fill2)}}
 .btn.soft{background:var(--bg);color:var(--ink)}
 @media (hover:hover){.btn.soft:hover{background:var(--hover2)}}
 .btn.danger{background:none;color:var(--danger)}
@@ -94,7 +94,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
 #verses ::selection{background:var(--selbg);color:var(--ink)}
 @media (hover:hover){.w:hover{background:var(--hover2)}}
 .w.same{background:var(--same);color:var(--same-ink);box-shadow:inset 0 -2px 0 var(--accent)}
-.w.sel{background:var(--accent);color:#fff}
+.w.sel{background:var(--fill);color:#fff}
 .acts{display:flex;gap:4px;margin-top:8px}
 .acts button{font-size:12.5px;padding:5px 10px;border-radius:8px;color:var(--sub);background:var(--bg)}
 @media (hover:hover){.acts button:hover{color:var(--ink);background:var(--hover2)}}
@@ -111,7 +111,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
 #verses .nc,#verses .cmp .tag{-webkit-user-select:none;user-select:none}
 
 /* 관주 */
-.xn{font-family:var(--ui);font-size:11px;font-weight:600;line-height:18px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:2px;white-space:nowrap}
+.xn{font-family:var(--ui);font-size:11.5px;font-weight:600;line-height:22px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:2px;white-space:nowrap}
 @media (hover:hover){.xn:hover{color:var(--accent-ink);border-color:var(--accent)}}
 .xr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .xr .xl{font-size:12px;font-weight:600;color:var(--faint);margin-right:2px}
@@ -129,6 +129,22 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
 /* 분할 보기(베들레헴처럼): 역본마다 따로 넘기는 칸. 절은 이어지는 글, 절 번호는 내어쓰기 */
 .app.fold,.app.fold.grand,.app.fold.grand.gwide{grid-template-columns:76px minmax(0,1fr)}
 .app.fold .side,.app.fold .grip{display:none}
+.app.fold{margin:0;border:0;border-radius:0}   /* 접는 묶음(.fold)의 바깥 여백을 물려받아 분할 보기 화면이 18px 내려가 아래가 잘리던 것 */
+/* 오른쪽 칸 접기(분할 보기 밖은 .sfold, 분할 보기는 위 .fold). 접히면 오른쪽 끝 14px 띠가 펴기 손잡이. 휴대폰·탭 세로(data-lay)는 아래 판이라 없음 */
+.app.sfold .side,.app.sfold .grip{display:none}
+.app.sfold,.app.sfold.grand,.app.sfold.grand.gwide{grid-template-columns:76px minmax(0,1fr)}
+html:not([data-lay]) :is(.app.fold,.app.fold.grand,.app.fold.grand.gwide,.app.sfold,.app.sfold.grand,.app.sfold.grand.gwide){grid-template-columns:76px minmax(0,1fr) 14px}
+.sfoldbtn{grid-area:1/3;justify-self:end;align-self:start;margin:17px 16px 0 0;position:relative;z-index:2;background:var(--surface)}
+.side>.pane:first-child>:first-child{margin-right:40px}   /* 사전처럼 탭 줄이 없는 칸: 접기 단추 자리를 비운다 */
+.unfold{grid-area:1/3;position:relative;z-index:6;width:14px;height:100vh;display:grid;place-items:center;background:var(--surface);border-left:1px solid var(--line);color:var(--sub);cursor:pointer;transition:background .15s,color .15s}
+.unfold svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.unfold::before{content:"";position:absolute;left:5px;top:calc(50% + 14px);width:3px;height:36px;border-radius:2px;background:var(--faint);opacity:.45;transition:background .15s}
+@media (hover:hover){.unfold:hover{background:var(--hover);color:var(--accent-ink)}.unfold:hover::before{background:var(--accent);opacity:1}}
+.unfold:focus-visible{outline-offset:-2px;color:var(--accent-ink)}
+html[data-touch] .unfold{width:44px;margin-left:-30px;padding-left:30px;border-left:0;background:linear-gradient(to right,transparent 30px,var(--line) 30px 31px,var(--surface) 31px)}
+html[data-touch] .unfold::before{left:36px}
+html[data-touch] .sfoldbtn{width:44px;height:44px;margin:13px 12px 0 0}
+html[data-lay] :is(.sfoldbtn,.unfold),.app:is(.noside,.boot) :is(.sfoldbtn,.unfold){display:none!important}
 .scroll.splitv{padding:0;overflow-x:auto;overflow-y:hidden}
 .scroll.splitv #view{height:100%}
 .panes{display:grid;column-gap:10px;height:100%;padding:12px;position:relative;min-width:calc(var(--n) * 210px + 14px)}   /* 200px = app.js SMIN */
@@ -218,9 +234,16 @@ h3{font-size:13.5px;font-weight:600;color:var(--sub);margin:22px 0 8px}
 .app.grand.gwide{grid-template-columns:76px minmax(0,0.6fr) minmax(0,1.4fr)}
 .gpane{padding:18px 18px 30px}
 .gbar{display:flex;align-items:center;gap:6px;margin:4px -18px 12px;padding:6px 18px;position:sticky;top:56px;z-index:1;background:var(--surface);font-size:13.5px;color:var(--sub);font-variant-numeric:tabular-nums}
-.gwrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;min-height:300px}
-.gwrap canvas{display:block}
+.gwrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow-x:auto;overflow-y:hidden;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent;background:var(--bg);min-height:300px}   /* 부분 확대하면 가로로만 넘긴다(세로는 #side) */
+.gpg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gpg .gerr{position:absolute;left:0;right:0;top:12vh;margin:0}
+.gwrap.zoomed .gpg{cursor:grab}
+.gwrap.gdrag,.gwrap.gdrag .gpg{cursor:grabbing;user-select:none}
 #gmark{position:absolute;width:6px;height:30px;border-radius:3px;background:var(--accent)}
+/* 이어서 보기: 쪽 상자(.gpg)마다 흰 종이, 쪽 사이는 바탕색 틈과 작은 쪽 번호로 조용히 가른다 */
+.gpg{position:relative;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.gpg+.gpg{margin-top:20px}
+.gpg+.gpg::before{content:attr(data-p) "쪽";position:absolute;left:0;right:0;top:-20px;height:20px;line-height:20px;text-align:center;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;pointer-events:none}
 
 /* 목록형 화면 */
 .field{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
@@ -257,7 +280,7 @@ h3{font-size:13.5px;font-weight:600;color:var(--sub);margin:22px 0 8px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--sub);margin:0 0 18px}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .tip{font-size:13px;color:var(--faint);line-height:1.6;margin:8px 0 0}.legend .tip{margin:0;flex-basis:100%}
-.pbook .ball{display:block;margin-top:5px;font-size:11.5px;color:var(--accent);font-weight:600;padding:2px 0}
+.pbook .ball{display:block;margin-top:5px;font-size:12px;color:var(--accent-ink);font-weight:600;padding:3px 0}
 @media (hover:hover){.pbook .ball:hover{text-decoration:underline}}
 .rstat{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--sub);font-weight:600}.rstat i{width:12px;height:12px;border-radius:4px}
 .bk{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
@@ -286,7 +309,7 @@ h3{font-size:13.5px;font-weight:600;color:var(--sub);margin:22px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
 .grid button{padding:10px 6px;border-radius:10px;background:var(--bg);font-size:14px;text-align:center}
 @media (hover:hover){.grid button:hover{background:var(--tint);color:var(--accent-ink)}}
-.grid button.on{background:var(--accent);color:#fff;font-weight:600}
+.grid button.on{background:var(--fill);color:#fff;font-weight:600}
 .grid.nums{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
 .vlist{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;max-height:52vh;overflow:auto}
 .vlist label{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:14px}
@@ -304,7 +327,7 @@ h3{font-size:13.5px;font-weight:600;color:var(--sub);margin:22px 0 8px}
 .chobar{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px;position:sticky;top:0;background:var(--surface);padding:8px 0;z-index:1}
 .chobar button{min-width:40px;height:40px;padding:0 10px;border-radius:10px;background:var(--bg);font-size:15.5px;font-weight:600;color:var(--ink2)}
 @media (hover:hover){.chobar button:hover{background:var(--hover2)}}
-.chobar button[aria-pressed=true]{background:var(--accent);color:#fff}
+.chobar button[aria-pressed=true]{background:var(--fill);color:#fff}
 .item.dic{grid-template-columns:minmax(0,1fr) auto 190px;align-items:center}
 .item.dic .txt b{font-weight:500}
 .item.dic .o{font-size:20px;color:var(--ink2)}
@@ -368,8 +391,7 @@ h3{font-size:13.5px;font-weight:600;color:var(--sub);margin:22px 0 8px}
 .fmtprev .in{display:block;font-family:var(--ui);font-size:11.5px;font-weight:600;color:var(--faint);margin-bottom:2px}
 @media (hover:hover){.qkeys button:hover{color:var(--ink)}}
 :root[data-theme=dark] .gwrap canvas{filter:invert(1) hue-rotate(180deg)}
-:root[data-theme=dark] .gwrap{background:#000}
-
+:root[data-theme=dark] .gpg{background:#000}
 @media (max-width:1180px){.app{grid-template-columns:76px minmax(0,1fr) min(var(--sidew,340px),calc(100vw - 456px))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -487,10 +509,10 @@ input{text-overflow:ellipsis}
 .pb.en{font-family:var(--latin)}
 .verse{grid-template-rows:auto 1fr}
 .verse>.num{grid-area:1/1}.verse>.bm{grid-area:2/1;align-self:start}.verse>.vbody{grid-area:1/2/span 2}
-.bm{width:26px;height:28px;display:grid;place-items:center;color:var(--faint);border-radius:8px;margin-left:-5px}
+.bm{width:26px;height:28px;display:grid;place-items:center;color:var(--icon);border-radius:8px;margin-left:-5px}
 .bm svg,.memo svg,#bmtab svg,.bmx svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .bm[aria-pressed=true]{color:var(--accent)}.bm[aria-pressed=true] svg{fill:currentColor}
-.memo{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;color:var(--faint);vertical-align:middle}
+.memo{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;color:var(--icon);vertical-align:middle}
 .memo[aria-pressed=true]{color:var(--ok)}
 @media (hover:hover){.bm:hover,.memo:hover{color:var(--accent-ink);background:var(--hover)}}
 .vtags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
@@ -498,15 +520,21 @@ input{text-overflow:ellipsis}
 @media (hover:hover){.vtag:hover{border-color:var(--accent);color:var(--accent-ink)}}
 .tg button{margin:0 -4px 0 4px;color:var(--faint);font-size:14px;line-height:1}
 #bmwrap{position:relative;height:0;flex:none;z-index:5}
-#bmtab{position:absolute;left:0;top:24px;width:28px;height:46px;border-radius:0 8px 8px 0;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 1px 4px var(--shade)}
+/* 닫혔을 때는 가장자리에 붙은 흰 표, 열리면 표는 사라지고 떠 있는 둥근 판 하나만 남는다(판 안의 ×나 바깥을 눌러 닫는다) */
+#bmtab{position:absolute;left:0;top:24px;width:26px;height:44px;border-radius:0 14px 14px 0;background:var(--surface);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 1px 5px var(--shade),0 0 0 1px var(--line);clip-path:inset(-8px -8px -8px 0);transition:background .15s,opacity .15s}
+@media (hover:hover){#bmtab:hover{background:var(--tint)}}
 #bmtab[hidden],#bmpop[hidden]{display:none}
 #bmtab svg{fill:currentColor}
-#bmpop{position:absolute;left:0;top:24px;width:min(270px,74vw);max-height:min(60vh,460px);display:flex;flex-direction:column;background:var(--surface);border-radius:0 14px 14px 0;box-shadow:0 10px 30px var(--shade),0 0 0 1px var(--line)}
-#bmwrap:has(#bmpop:not([hidden])) #bmtab{left:min(270px,74vw)}
+#bmpop{position:absolute;left:12px;top:16px;width:min(270px,74vw);max-height:min(60vh,460px);display:flex;flex-direction:column;background:var(--surface);border-radius:18px;box-shadow:0 10px 30px var(--shade),0 0 0 1px var(--line);overflow:hidden}
+#bmwrap:has(#bmpop:not([hidden])) :is(#bmtab,#vjtab){opacity:0;pointer-events:none}
+.vrail{transition:opacity .16s}.main:has(#bmpop:not([hidden])) .vrail{opacity:0;pointer-events:none}   /* 판에 반쯤 가려진 절 단추가 삐져나와 보이지 않게 */
+.bmclose{margin:0 -12px 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--icon)}
+.bmclose svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+@media (hover:hover){.bmclose:hover{background:var(--hover);color:var(--ink)}}
 .bmlist{overflow:auto;padding:6px 0}
 .bmrow{display:flex;align-items:center}
 .bmrow [data-go]{flex:1;text-align:left;padding:11px 8px 11px 18px;font-size:15.5px;font-variant-numeric:tabular-nums}
-.bmx{width:44px;height:40px;display:grid;place-items:center;color:var(--faint)}
+.bmx{width:44px;height:40px;display:grid;place-items:center;color:var(--icon)}
 @media (hover:hover){.bmrow [data-go]:hover{background:var(--hover)}.bmx:hover{color:var(--danger)}}
 .bmfoot{border-top:1px solid var(--line);padding:8px;display:grid}
 .bmfoot .btn{font-size:13.5px;padding:8px}
@@ -522,10 +550,53 @@ input{text-overflow:ellipsis}
 .form .row{flex-wrap:wrap}
 :root[data-novline] .verse + .verse{border-top-color:transparent}
 /* ---- 1.3.7: 북마크 목록 머리, 절 이동 표, 복사할 역본 고르기 ---- */
-.bmhead{display:flex;align-items:baseline;gap:8px;padding:14px 18px 8px;font-size:15px;font-weight:700}
+.bmhead{display:flex;align-items:center;gap:8px;padding:12px 18px 6px;font-size:15px;font-weight:700}
 .bmhead span{font-size:12.5px;font-weight:600;color:var(--faint)}
 .bmnone{margin:0;padding:4px 18px 18px;font-size:14px;line-height:1.7;color:var(--sub);word-break:keep-all}
 .bmnone svg{width:15px;height:15px;vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round}
 #vjtab{display:none}
 .cplist{display:grid;gap:8px;margin-top:14px}
 .cplist .btn{padding:13px 16px;font-size:15.5px;text-align:center}
+
+/* ---- 1.3.8: 전체 화면 점검 ---- */
+/* 우리말은 낱말 가운데서 줄이 갈리지 않게 */
+.lead,.tip,.blank,.empty,.facts,.set>label small{word-break:keep-all}
+/* 창이 좁으면(반쪽 창) 사전 목록의 뜻과 원어가 겹치지 않게 두 줄로 */
+#dlist{container-type:inline-size}
+@container (max-width:520px){
+  .item.dic{grid-template-columns:minmax(0,1fr) auto}
+  .item.dic .txt{grid-column:1;grid-row:1}.item.dic .o{grid-column:2;grid-row:1}
+  .item.dic .meta{grid-column:1/-1;grid-row:2;text-align:left}
+}
+.field input[type=search],.field input[type=text]{min-width:180px}
+.field select{max-width:190px}
+/* 분할 보기: 북마크 표가 첫 칸의 역본 이름을 가리지 않게 자리를 비워 둔다 */
+html:not([data-lay=phone]) .main:has(>.splitv) #bmtab{width:18px}
+html:not([data-lay=phone]) .panes{padding-left:26px;min-width:calc(var(--n) * 210px + 28px)}
+/* 긴 창(설정·역본 고르기 등): 닫기·적용 단추가 언제나 아래에 보이게 */
+html:not([data-lay=phone]) :is(.dialog>.foot,.dialog.vers>.form){position:sticky;bottom:-28px;z-index:2;margin:20px -28px -28px;padding:14px 28px 18px;background:var(--surface);border-top:1px solid var(--line)}
+html:not([data-lay=phone]) .dialog.vers>.form .row{margin:0}
+html:not([data-lay=phone]) .vlist{max-height:none;overflow:visible}
+/* 책 고르기: 초성 단추를 한 줄에, 친 초성은 제목 옆에 */
+html:not([data-lay=phone]) .pk{position:relative}
+html:not([data-lay=phone]) .pk .keys{gap:5px}
+html:not([data-lay=phone]) .pk .keys button:not(.pkx){flex:1 1 34px;max-width:42px;width:auto}
+html:not([data-lay=phone]) .pk .typed{position:absolute;top:22px;right:28px;min-width:0;padding:0;height:34px;font-size:18px}
+
+/* ---------- 칸 옮기기 (1.3.9): [읽기]에서 칸 머리를 길게 누르면 휴대폰 홈 화면처럼 흔들리고, 끌어서 자리를 바꾼다. 동작은 app.js의 AR ---------- */
+.panes .vpane{transition:translate .34s cubic-bezier(.3,1.3,.5,1),scale .3s var(--m-out),box-shadow .25s var(--m-out)}
+.ph{touch-action:none}
+.vpane.holding{scale:.985;transition:scale .45s linear}
+.panes.arrange .vpane{scale:.965;cursor:grab;touch-action:none;box-shadow:0 0 0 1px var(--line),0 8px 22px var(--shade);animation:m-jig .32s ease-in-out var(--jd,0s) infinite alternate}
+.panes.arrange .vpane>*{pointer-events:none}
+.panes.arrange .ph :is(.tsw,[data-padd],[data-pdel]){opacity:0;visibility:hidden}
+.panes.arrange .ph::before{content:"";flex:none;width:10px;height:16px;margin:0 4px 0 2px;background:radial-gradient(circle,var(--sub) 1.3px,transparent 1.7px) 0 0/5px 5.5px}
+.panes.arrange .sdiv{display:none}
+.panes .vpane.lift{scale:1.015;z-index:5;cursor:grabbing;animation:none;box-shadow:0 0 0 1.5px var(--accent),0 22px 48px var(--shade);transition:scale .22s var(--m-spring),box-shadow .22s var(--m-out)}
+.panes .vpane.settle{z-index:5;animation:none;transition:translate .3s var(--m-out),scale .3s var(--m-out),box-shadow .3s var(--m-out)}
+.panes.dragging,.panes.dragging *{cursor:grabbing!important}
+.arbar{position:absolute;left:50%;bottom:20px;translate:-50% 0;z-index:7;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;white-space:nowrap;
+  background:var(--ink);color:var(--surface);font:500 13.5px/1 var(--ui);box-shadow:0 12px 32px var(--shade);animation:m-in .28s var(--m-out)}
+.arbar button{padding:9px 16px;border-radius:999px;background:var(--fill);color:#fff;font:700 13.5px/1 var(--ui)}
+@media (hover:hover){.arbar button:hover{background:var(--fill2)}}
+@keyframes m-jig{from{rotate:-.18deg}to{rotate:.18deg}}
