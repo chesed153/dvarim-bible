@@ -17,53 +17,7 @@ on:
     branches: [mac-build]
   workflow_dispatch:
     inputs:
-      # 윈도우에서 자료를 넣고 다시 서명해 zip으로 묶는 과정(tools/mac_pack.py)을 가짜 자료로 미리 해 본다
-  pack:
-    needs: check
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: app
-      - shell: bash
-        run: |
-          curl -sSL -o rc.zip "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-pc-windows-msvc.zip"
-          echo "54bb500e2da7a8de02fcae0f331d1cac6e6d7173b4281042ff9c528ba3159aaa *rc.zip" | sha256sum -c
-          unzip -q rc.zip
-          mkdir fake
-          python -c "import sqlite3,os;[ (c:=sqlite3.connect('fake/'+n), c.execute('create table t(x)'), c.execute('insert into t values (?)',(os.urandom(3000000),)), c.commit(), c.close()) for n in ('dvarim.db','grand.db')]"
-          python tools/mac_pack.py dvarim-macos.app.tar.gz fake packed.zip apple-codesign-0.29.0-x86_64-pc-windows-msvc/rcodesign.exe
-      - uses: actions/upload-artifact@v4
-        with:
-          name: packed
-          path: packed.zip
-  verify:
-    needs: pack
-    runs-on: macos-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: packed
-      - run: |
-          ditto -x -k packed.zip out
-          APP=$(ls -d out/*.app)
-          BIN="$APP/Contents/MacOS/dvarim"
-          v=$(codesign --verify --deep --strict --verbose=2 "$APP" 2>&1 | tr '\n' '|'); vrc=$?
-          codesign --verify --deep --strict "$APP"; vrc=$?
-          sig=$(codesign -dvv "$APP" 2>&1 | grep -E 'Signature|flags' | tr '\n' '|')
-          xattr -w com.apple.quarantine "0083;00000000;Safari;" "$APP" || true
-          sp=$(spctl --assess --type execute -vv "$APP" 2>&1 | tr '\n' '|')
-          xattr -dr com.apple.quarantine "$APP" || true
-          "$BIN" > /tmp/run.log 2>&1 &
-          pid=$!
-          sleep 20
-          if kill -0 $pid 2>/dev/null; then alive=yes; else alive=no; fi
-          kill $pid 2>/dev/null || true
-          d="$HOME/Library/Application Support/org.dvarim.bible/data"
-          echo "::notice title=합친 앱 확인::verify_rc=$vrc verify=$v sig=$sig spctl=$sp exec=$(test -x "$BIN" && echo yes || echo no) alive=$alive seeded=$(ls "$d" 2>&1 | tr '\n' ' ') log=$(tail -n 5 /tmp/run.log | tr '\n' '|' | head -c 400)"
-          [ "$vrc" = 0 ] && [ "$alive" = yes ] && [ -f "$d/dvarim.db" ]
-  release:
+      release:
         description: 서명·공증한 배포용 앱 꾸러미도 만든다
         type: boolean
         default: false
@@ -126,6 +80,52 @@ jobs:
           name: screenshot
           path: /tmp/shot.png
           if-no-files-found: ignore
+  # 윈도우에서 자료를 넣고 다시 서명해 zip으로 묶는 과정(tools/mac_pack.py)을 가짜 자료로 미리 해 본다
+  pack:
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+      - shell: bash
+        run: |
+          curl -sSL -o rc.zip "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-pc-windows-msvc.zip"
+          echo "54bb500e2da7a8de02fcae0f331d1cac6e6d7173b4281042ff9c528ba3159aaa *rc.zip" | sha256sum -c
+          unzip -q rc.zip
+          mkdir fake
+          python -c "import sqlite3,os;[ (c:=sqlite3.connect('fake/'+n), c.execute('create table t(x)'), c.execute('insert into t values (?)',(os.urandom(3000000),)), c.commit(), c.close()) for n in ('dvarim.db','grand.db')]"
+          python tools/mac_pack.py dvarim-macos.app.tar.gz fake packed.zip apple-codesign-0.29.0-x86_64-pc-windows-msvc/rcodesign.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packed
+          path: packed.zip
+  verify:
+    needs: pack
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packed
+      - run: |
+          ditto -x -k packed.zip out
+          APP=$(ls -d out/*.app)
+          BIN="$APP/Contents/MacOS/dvarim"
+          v=$(codesign --verify --deep --strict --verbose=2 "$APP" 2>&1 | tr '\n' '|'); vrc=$?
+          codesign --verify --deep --strict "$APP"; vrc=$?
+          sig=$(codesign -dvv "$APP" 2>&1 | grep -E 'Signature|flags' | tr '\n' '|')
+          xattr -w com.apple.quarantine "0083;00000000;Safari;" "$APP" || true
+          sp=$(spctl --assess --type execute -vv "$APP" 2>&1 | tr '\n' '|')
+          xattr -dr com.apple.quarantine "$APP" || true
+          "$BIN" > /tmp/run.log 2>&1 &
+          pid=$!
+          sleep 20
+          if kill -0 $pid 2>/dev/null; then alive=yes; else alive=no; fi
+          kill $pid 2>/dev/null || true
+          d="$HOME/Library/Application Support/org.dvarim.bible/data"
+          echo "::notice title=합친 앱 확인::verify_rc=$vrc verify=$v sig=$sig spctl=$sp exec=$(test -x "$BIN" && echo yes || echo no) alive=$alive seeded=$(ls "$d" 2>&1 | tr '\n' ' ') log=$(tail -n 5 /tmp/run.log | tr '\n' '|' | head -c 400)"
+          [ "$vrc" = 0 ] && [ "$alive" = yes ] && [ -f "$d/dvarim.db" ]
   release:
     if: inputs.release
     needs: check
