@@ -28,6 +28,8 @@ env:
 jobs:
   check:
     runs-on: macos-latest
+    permissions:
+      contents: write   # 자료 없는 앱 꾸러미를 mac-app 배포판에 올린다
     env:
       TAURI_CONFIG: '{"bundle":{"resources":[]}}'
     steps:
@@ -74,6 +76,12 @@ jobs:
         with:
           name: app
           path: dvarim-macos.app.tar.gz
+      - name: 자료 없는 앱 꾸러미를 배포판에 올림(자료를 합칠 PC에서 받는다)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view mac-app >/dev/null 2>&1 || gh release create mac-app --prerelease --target "$GITHUB_SHA" --title "맥 앱 꾸러미(성경 자료 없음, 조립용)" --notes "성경 자료가 들어 있지 않아 이것만으로는 쓸 수 없습니다."
+          gh release upload mac-app dvarim-macos.app.tar.gz --clobber
       - uses: actions/upload-artifact@v4
         if: always()
         with:
