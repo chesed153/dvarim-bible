@@ -91,9 +91,10 @@ jobs:
           name: app
       - shell: bash
         run: |
+          set -x
           curl -sSL -o rc.zip "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-pc-windows-msvc.zip"
           echo "54bb500e2da7a8de02fcae0f331d1cac6e6d7173b4281042ff9c528ba3159aaa *rc.zip" | sha256sum -c
-          unzip -q rc.zip
+          python -c "import zipfile;zipfile.ZipFile('rc.zip').extractall('.')"
           mkdir fake
           python -c "import sqlite3,os;[ (c:=sqlite3.connect('fake/'+n), c.execute('create table t(x)'), c.execute('insert into t values (?)',(os.urandom(3000000),)), c.commit(), c.close()) for n in ('dvarim.db','grand.db')]"
           python tools/mac_pack.py dvarim-macos.app.tar.gz fake packed.zip apple-codesign-0.29.0-x86_64-pc-windows-msvc/rcodesign.exe
